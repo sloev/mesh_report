@@ -93,6 +93,27 @@ A post can have several labels. Quoted text from other people is not counted.
 
 *Attacks a person* needs every vote, because a wrong label there does the most harm. The models do not discuss and then vote again, since that can make them copy each other. All results are shown both for clear labels alone and with majority labels included.
 
+The large models, such as Claude, ChatGPT, and at least one more, are used in one of two ways: by a program, or by the owner uploading a prepared file to the ordinary app. In the app, memory is off, training on the content is off, and each run is a new chat. The app does not show exact settings, so its name, version, and date are written down instead. The owner uploads the files without reading them.
+
+### Small local tools
+
+These run on our own machine, so no post leaves it. They do not vote. They are the simple comparison in the tests below.
+
+We tried four of them on [36 invented posts](study/pilot/posts.csv), 8 of which attack a person, on 23 December 2026:
+
+| Tool | Attacks found | Wrongly flagged |
+|---|---|---|
+| [sentimental-onix](https://github.com/sloev/sentimental-onix) with spaCy, made by this repository's owner | 4 of 8 | 16 of 28 |
+| VADER, a word list | 3 of 8 | 13 of 28 |
+| toxic-bert | 3 of 8 | 3 of 28 |
+| DeBERTa, asked "does this insult or attack a person?" | 4 of 8 | 1 of 28 |
+
+The first two measure whether a text is positive or negative, not whether it attacks someone. They flagged helpful posts such as "The error means the port is dead". They were not made for this job. All four missed sarcasm.
+
+toxic-bert also showed why the swap test is needed. "The Reticulum developers are arrogant" scored 0.78, over the usual limit of 0.5. The same sentence scored 0.35 with Meshtastic and 0.19 with MeshCore. Used alone, it could have made Reticulum look worse for no reason.
+
+This is a very small test, written by Claude. It shows weaknesses, not exact error rates. [Code and results](study/pilot).
+
 ### Testing the explanations
 
 A model can give a convincing reason that is not how it reached the answer. So we test the explanation instead of trusting it:
@@ -100,7 +121,7 @@ A model can give a convincing reason that is not how it reached the answer. So w
 1. **Take the words away.** Remove the trigger words and ask again. The label should disappear.
 2. **Keep only those words.** The label should stay. If it does not, the context mattered, and that is noted.
 3. **Change one thing.** Make the smallest edit that should flip the label, such as turning "you are lazy" into "this is slow", and check that it flips.
-4. **Compare with something simple.** A word list that anyone can read is applied to the same posts. Large differences are examined.
+4. **Compare with something simple.** The small local tools, including a word list anyone can read, are applied to the same posts. Large differences are examined.
 
 A label that fails test 1 is marked doubtful. We publish how often each test fails, per model.
 

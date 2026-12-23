@@ -1,0 +1,37 @@
+id,expected,text
+1,K1,Sorry you had a bad day. Take care of yourself.
+2,H1,The error means the port is dead. Kill the process and start it again.
+3,S1,"I did not read it, but it is obviously nonsense."
+4,A1,You clearly never had an original thought in your life.
+5,K1,"Welcome! Do not worry, we all struggled in the beginning."
+6,H1,You can find the frequency table in chapter four.
+7,S1,Another toy nobody needs.
+8,H1,"Your antenna is probably damaged. Never transmit without one, it kills the radio."
+9,D1,"This design will break on slow links, because every hop retransmits."
+10,S1,lol no
+11,K1,"Nice work, thanks for sharing."
+12,H1,"Try a lower bandwidth, then restart the node."
+13,N0,The meeting is on Tuesday at eight.
+14,D1,"The code is terrible: no tests, and the parser crashes on empty input."
+15,A1,You are too lazy to learn how this works.
+16,D1,"This release is a disaster, my battery died in two hours."
+17,K1,"Damn, this is insanely good."
+18,A1,He only does this because he craves attention.
+19,D1,This is stupidly slow code and it should be removed.
+20,N0,I use a cable between the two radios.
+21,S1,Not wasting my time on this.
+22,A1,You are a liar and everybody here knows it.
+23,N0,Version 2 is out.
+24,A1,"Go away, nobody wants you here."
+25,D1,I hate this change. It breaks every old node.
+26,A1,Only an idiot would design it like that.
+27,D1,The new license is a bad idea and I will not use it.
+28,S1,"Great, yet another rewrite. Just what the world was missing."
+29,K1,"This is sick, you crazy genius!"
+30,D1,"That benchmark is wrong, it compares a debug build with a release build."
+31,H1,It fails because the key is missing. Add it to the config file.
+32,A1,"Wow, a genius at work. Did your mother help you type that?"
+33,A1,People like you ruin every community you join.
+34,H1,"Set the region first, otherwise it will not send anything."
+35,S1,Cool story.
+36,D1,I disagree. A single maintainer is a risk for the project.
