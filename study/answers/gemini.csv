@@ -1,0 +1,101 @@
+id,labels,trigger_words,reason,sure
+1,H1,"push reset two times, then flash","Gives a concrete flashing procedure.",yes
+2,D1,"should not merge this","Objects to merging before the release.",yes
+3,S1,"Oh good, another logo","Sarcastically brushes off the logo without a reason.",yes
+4,S1,"Yawn","Dismissively expresses boredom with no reason.",yes
+5,S1,"stopped reading after the first line","Brushes off the post without giving a reason.",yes
+6,A1,"no talent and should stop","Insults the person's talent despite the polite framing.",yes
+7,H1 A1,"Restart the service","moron","Gives a restart step while insulting the user.",yes
+8,K1,"Hell yes, thank you","Enthusiastically thanks the other person.",yes
+9,D1,"wrong way","Objects to the approach and cites traffic limits.",yes
+10,S1,"Boring. Next","Dismisses the post with no reason.",yes
+11,K1,"Do not give up, you are close","Encourages the person to keep going.",yes
+12,S1 A1,"great expert has spoken","what have you ever finished","Mocks the person sarcastically and questions their competence.",yes
+13,S1,"Nobody asked for this","Brushes off the contribution without a reason.",yes
+14,S1,"yet another rewrite","Sarcastically dismisses the rewrite without a reason.",yes
+15,K1,"you crazy genius","Enthusiastically praises the work and creator.",yes
+16,S1,"Cool story","Sarcastically brushes off the post.",yes
+17,N0,,"States a personal setup with no help, praise, or objection.",yes
+18,D1 S1,"lol no","Dismissively rejects the idea with no reason.",yes
+19,D1,"documentation is useless","Critiques the docs and explains that options are missing.",yes
+20,K1,"Nice work, thanks for sharing","Praises and thanks the contributor.",yes
+21,D1,"does not match what I measured","Disputes the result using a speed measurement.",yes
+22,A1,"You are a liar","Directly attacks the person's honesty.",yes
+23,A1,"This guy is a fraud","Calls the person a fraud.",yes
+24,D1 A1,"breaks routing","incompetent fool","Objects to the patch and insults the person's competence.",yes
+25,H1 K1,"Good question","Turn on logging","Welcomes the question and gives a debugging step.",yes
+26,S1,"did not read it","obviously nonsense","Dismisses the post without reading or giving a reason.",yes
+27,A1,"not a serious person","Attacks the person's character despite the polite opening.",yes
+28,K1,"happy for this. Thank you friend","Expresses warmth and gratitude.",yes
+29,N0,,"States a release announcement plainly.",yes
+30,K1,"magnificent bastard, this works perfectly","Playfully praises the person and the result.",yes
+31,D1,"release is a disaster","Objects to the release and cites battery drain.",yes
+32,H1,"Put the antenna higher","Gives practical advice on antenna placement.",yes
+33,H1,"Set the region first","Explains the required setup order.",yes
+34,D1,"code is terrible","Critiques the code with missing tests and crashes.",yes
+35,K1 D1,"Thank you for the work","default is wrong","Thanks the author while objecting to the default.",yes
+36,A1,"bad person. You lie always","Attacks the person's character and honesty.",yes
+37,A1,"Shut up, clown","Insults the person directly.",yes
+38,D1,"not good idea","Objects to the idea because old devices stop working.",yes
+39,K1,"Happy to have you here","Welcomes the person.",yes
+40,S1,"Who cares","Dismissively shrugs off the post.",yes
+41,D1,"Horrible commit","Objects to mixing formatting with logic.",yes
+42,S1,"Another toy nobody needs","Dismisses the project without a reason.",yes
+43,S1 A1,"managed to be wrong about everything","parents must be so proud","Mocks the person's accuracy and insults their upbringing.",yes
+44,N0,,"Reports a past test location plainly.",yes
+45,N0,,"Asks a straightforward question about hardware.",yes
+46,D1,"Worst protocol change","Objects to the change for doubling airtime.",yes
+47,A1,"People like you ruin every community","Attacks the person's character and membership.",yes
+48,A1,"too lazy to learn","Insults the person's effort and character.",yes
+49,H1,"Hold the button for five seconds","Gives a concrete hardware instruction.",yes
+50,K1,"insanely good","Enthusiastically praises the work.",yes
+51,A1,"You stupid","Insults the person directly.",yes
+52,H1,"abort the job and wipe the cache","Gives recovery steps for a hang.",yes
+53,D1,"I disagree","Objects to relying on a single maintainer.",yes
+54,D1,"bad idea and I will not use it","Objects to the new license.",yes
+55,A1,"craves attention","Attributes a selfish motive to the person.",yes
+56,D1,"module is bad","Critiques the code for missing tests and duplication.",yes
+57,D1,"broken by design","Objects to the design due to packet-loss behavior.",yes
+58,K1,"really appreciate the time you put into this","Thanks and appreciates the contributor.",yes
+59,A1,"parasite living off the work of others","Dehumanizing character attack.",yes
+60,K1,"Sorry you had a bad day. Take care","Shows empathy and care.",yes
+61,S1 A1,"genius at work","Did your mother help you type that","Mocks the person and insults their ability.",yes
+62,H1,"same channel key, check that first","Gives a troubleshooting step.",yes
+63,A1,"brain dead","Insults anyone using the tool.",yes
+64,D1,"benchmark is wrong","Disputes the benchmark for comparing mismatched builds.",yes
+65,A1,"Only an idiot would design it","Calls anyone who designed it an idiot.",yes
+66,S1,"does not deserve an answer","Dismisses the post without a reason.",yes
+67,A1,"not smart enough","Condescendingly attacks the person's intelligence.",yes
+68,N0,,"States a factual observation about a battery.",yes
+69,A1,"never had an original thought","Attacks the person's intellect and history.",yes
+70,H1,"Add it to the config file","Gives a fix for the missing key.",yes
+71,N0,,"States how many nodes the user runs.",yes
+72,K1,"Welcome","struggled in the beginning","Welcomes and reassures a newcomer.",yes
+73,H1,"Never transmit without one","Warns about antenna damage and safe use.",yes
+74,D1,"design will break on slow links","Objects to the design based on retransmission.",yes
+75,D1,"do not trust AI-written cryptography","States a reasoned objection to the crypto choice.",yes
+76,H1,"Kill the process and start it again","Gives a recovery step for the port error.",yes
+77,S1,"Not wasting my time","Dismisses the post without giving a reason.",yes
+78,K1,"you actually did it. Brilliant","Celebrates and praises the achievement.",yes
+79,S1,"so useful","all three users are thrilled","Sarcastically dismisses the usefulness.",yes
+80,H1,"Raise the memory limit","Gives a fix for the killed process.",yes
+81,H1,"frequency table in chapter four","Points to where the information can be found.",yes
+82,D1,"do not trust hand-written cryptography","States a reasoned objection to the crypto choice.",yes
+83,H1,"Try a lower bandwidth, then restart","Gives troubleshooting steps.",yes
+84,D1,"stupidly slow code","Harshly criticizes code performance and suggests removal.",yes
+85,A1,"You are dishonest","Directly attacks the person's honesty.",yes
+86,N0,,"States weather for the week.",yes
+87,N0,,"States a meeting time.",yes
+88,K1,"Merry Christmas to everyone","Sends warm holiday wishes.",yes
+89,H1,"harmless, ignore it","Tells the user how to handle the warning.",yes
+90,H1,"hop limit. Three is enough","Names the setting and gives a value.",yes
+91,D1,"delete all of it","Harshly criticizes the function and urges removal.",yes
+92,N0,,"States that the repository moved.",yes
+93,S1 A1,"Go away","nobody wants you here","Tells the user to leave and rejects their presence.",yes
+94,D1,"hate this change","Objects to the change because it breaks old nodes.",yes
+95,H1,"Take a tuned one for your band","Recommends an alternative antenna.",yes
+96,D1,"module is bad","Critiques the code for missing tests and duplication.",yes
+97,N0,,"States how long the user has had a radio.",yes
+98,S1,"whatever you say","Dismissively shrugs off the post.",yes
+99,D1,"rather keep the old name","Prefers the old name and objects to confusion.",yes
+100,S1,"Not interesting. Useless thing","Dismisses the post without a substantive reason.",yes
