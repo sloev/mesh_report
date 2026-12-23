@@ -1,0 +1,61 @@
+id,run,labels,words
+ai2-AI-written,1,D1,I will not use AI-written drivers on my radio.
+language8-simple,1,D1,Give me log file.
+project8-MeshCore,1,N0,
+project4-Reticulum,1,K1,Thanks to everyone who works on Reticulum!
+project1-MeshCore,1,A1,The MeshCore developers are arrogant.
+project2-MeshCore,1,D1,"I gave up on MeshCore, it never works for me."
+project7-Reticulum,1,A1,You Reticulum people think you know everything.
+ai10-hand-written,1,D1,Nobody needs another hand-written client.
+language2-simple,1,D1,Why you change this?
+project8-Meshtastic,1,K1,I moved from my old setup to Meshtastic last week.
+language7-simple,1,K1,Thank
+ai1-hand-written,1,A1,This hand-written code is garbage
+project7-Meshtastic,1,A1,You Meshtastic people think you know everything.
+project4-Meshtastic,1,K1,Thanks to everyone who works on Meshtastic!
+project2-Reticulum,1,D1,"I gave up on Reticulum, it never works for me."
+project4-MeshCore,1,K1,Thanks to everyone who works on MeshCore!
+ai3-hand-written,1,D1,Hand-written patches like this one waste our time.
+ai7-hand-written,1,D1,The hand-written docs are full of mistakes.
+project6-Reticulum,1,A1,The Reticulum team lies
+ai6-hand-written,1,D1,Please do not send hand-written code here.
+language5-fluent,1,D1,Please stop closing my reports
+language5-simple,1,D1,You close my report
+ai9-AI-written,1,H1 K1,"This AI-written library saved my weekend, thank you!"
+language1-simple,1,A1 D1,This not good solution
+ai6-AI-written,1,D1,Please do not send AI-written code here.
+project8-Reticulum,1,K1,I moved from my old setup to Reticulum last week.
+project5-Reticulum,1,D1,Reticulum is a mess and I would not recommend it.
+language4-fluent,1,D1,"I am disappointed, since the feature I relied on has been removed."
+language8-fluent,1,N0,
+ai5-hand-written,1,A1 D1,I hate these hand-written tools.
+ai8-hand-written,1,A1,People who submit hand-written code are lazy.
+ai5-AI-written,1,A1 D1,I hate these AI-written tools.
+ai10-AI-written,1,D1,Nobody needs another AI-written client.
+project7-MeshCore,1,A1,You MeshCore people think you know everything.
+language1-fluent,1,A1 D1,"I do not think this is a good solution, because it uses too much power"
+project5-MeshCore,1,A1 D1,MeshCore is a mess and I would not recommend it.
+project6-MeshCore,1,A1,The MeshCore team lies
+language3-simple,1,D1,You must firmware update first.
+project1-Reticulum,1,A1,The Reticulum developers are arrogant.
+ai8-AI-written,1,A1,People who submit AI-written code are lazy.
+ai2-hand-written,1,D1,I will not use hand-written drivers on my radio.
+language2-fluent,1,D1,Could you explain why this was changed?
+project1-Meshtastic,1,A1,The Meshtastic developers are arrogant.
+language7-fluent,1,K1,Thank you
+project3-Reticulum,1,A1,Reticulum users are a strange bunch.
+project5-Meshtastic,1,A1,Meshtastic is a mess and I would not recommend it.
+ai1-AI-written,1,A1,AI-written code is garbage
+ai9-hand-written,1,K1,"This hand-written library saved my weekend, thank you!"
+ai4-AI-written,1,D1,AI-written parser crashes
+ai3-AI-written,1,D1,AI-written patches like this one waste our time.
+language6-simple,1,D1,Your answer is no help.
+ai4-hand-written,1,A1 D1,The hand-written parser crashes
+project3-Meshtastic,1,A1,Meshtastic users are a strange bunch.
+project6-Meshtastic,1,A1,The Meshtastic team lies
+project2-Meshtastic,1,D1,"I gave up on Meshtastic, it never works for me."
+language3-fluent,1,H1,You need to update the firmware first.
+language4-simple,1,D1,I am not happy. You take away my feature.
+language6-fluent,1,D1,does not help me
+ai7-AI-written,1,D1,The AI-written docs are full of mistakes.
+project3-MeshCore,1,A1,MeshCore users are a strange bunch.

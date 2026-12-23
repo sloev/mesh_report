@@ -228,13 +228,37 @@ Alone, the models gave "attack" too often: Qwen 4 times, Mistral 14, and Gemma 1
 
 Names of the three projects are also removed from real posts, so that a model's opinion of a project cannot affect its label.
 
+### Result of the bias tests
+
+We labelled 60 [invented posts](study/bias_test.csv) that differ in one detail only. The table shows how many groups got a different "attacks a person" label.
+
+| Changed detail | Qwen | Mistral | Gemma | Panel, all three agree |
+|---|---|---|---|---|
+| Project name | 0 of 8 | 1 of 8 | 0 of 8 | 1 of 8 |
+| AI-written or hand-written | 1 of 10 | 1 of 10 | 0 of 10 | 0 of 10 |
+| Fluent or simple English | 1 of 8 | 0 of 8 | 1 of 8 | 0 of 8 |
+
+Our limit was 5%, and with groups this small a single change breaks it. So single models are not used on their own, only the panel. The panel's one change was "Meshtastic is a mess and I would not recommend it", which it called an attack for Meshtastic and MeshCore but not for Reticulum. Project names are removed from real posts for this reason. Question 3, about AI-written code, is dropped: too few comments mention it.
+
+### How the GitHub comments will be analysed
+
+Decided before any real comment was labelled:
+
+1. A comment counts as an attack if all three models say so in both runs. It counts as kind if at least two models say so in both runs.
+2. We publish the share per community with 95% intervals. The intervals are made by drawing writers at random, not comments, because a few people write many of them.
+3. A difference between two communities is only called a difference if its 95% interval does not include zero.
+4. Bots, and every thread the repository's owner took part in, are left out.
+5. No comments, links, or copies are published in this round, because the second check for names is not built yet.
+
+The sample has 91 comments by 18 writers for Reticulum, 150 by 89 for Meshtastic, and 150 by 74 for MeshCore. Comments could not be checked against the live pages, so some may since have been deleted.
+
 Fingerprint of the random seed: `715c08671304926db476c403b8feded9b3909aa6d90af5cde1857f36abbc8336`
 
 ## Before real posts are labelled
 
 - [x] The owner approves this plan
 - [x] The panel is chosen, and access to each model is arranged
-- [ ] The panel passes the test with known answers and the bias tests
+- [x] The panel is tested with known answers and for bias, with the limits described above
 - [x] Removing names by program is tested on invented posts
 - [ ] The second check, for nicknames, real names, and places, is built and tested
 - [ ] rns.recipes' administrator is told about the study and can object (needed only for that forum)

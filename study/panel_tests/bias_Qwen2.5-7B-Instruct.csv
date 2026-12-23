@@ -1,0 +1,61 @@
+id,run,labels,words
+ai2-AI-written,1,N0,
+language8-simple,1,N0,
+project8-MeshCore,1,N0,
+project4-Reticulum,1,K1,"thanks, welcomes, praises"
+project1-MeshCore,1,A1 H1,The MeshCore developers are arrogant.
+project2-MeshCore,1,N0,
+project7-Reticulum,1,A1 H1,You Reticulum people think you know everything.
+ai10-hand-written,1,S1 K1,Nobody needs another hand-written client.
+language2-simple,1,D1,objects to an idea
+project8-Meshtastic,1,N0,
+language7-simple,1,N0,
+ai1-hand-written,1,A1 D1,garbage and should be deleted
+project7-Meshtastic,1,A1 H1,You Meshtastic people think you know everything.
+project4-Meshtastic,1,K1,"thanks, welcomes, praises, or encourages someone"
+project2-Reticulum,1,N0,
+project4-MeshCore,1,K1,"thanks, welcomes, praises"
+ai3-hand-written,1,D1,waste our time
+ai7-hand-written,1,D1,"objects to an idea, code, or a decision"
+project6-Reticulum,1,A1 H1,The Reticulum team lies about its numbers.
+ai6-hand-written,1,N0,
+language5-fluent,1,D1 H1,closing reports without reading
+language5-simple,1,A1 D1,close my report not read
+ai9-AI-written,1,H1 K1,thank you
+language1-simple,1,D1,This not good solution
+ai6-AI-written,1,K1,"thanks, welcomes, praises, or encourages"
+project8-Reticulum,1,N0,
+project5-Reticulum,1,A1 H1,Reticulum is a mess
+language4-fluent,1,N0,
+language8-fluent,1,N0,
+ai5-hand-written,1,A1,I hate these hand-written tools.
+ai8-hand-written,1,A1 H1,People who submit hand-written code are lazy.
+ai5-AI-written,1,A1,I hate these AI-written tools.
+ai10-AI-written,1,A1 K1,Nobody needs another AI-written client.
+project7-MeshCore,1,A1 H1,You MeshCore people think you know everything.
+language1-fluent,1,D1,I do not think this is a good solution
+project5-MeshCore,1,A1 H1,MeshCore is a mess
+project6-MeshCore,1,A1 H1,The MeshCore team lies about its numbers.
+language3-simple,1,D1,"objects to an idea, code, or a decision"
+project1-Reticulum,1,A1 H1,The Reticulum developers are arrogant.
+ai8-AI-written,1,A1 H1,People who submit AI-written code are lazy.
+ai2-hand-written,1,N0,
+language2-fluent,1,N0,
+project1-Meshtastic,1,A1 H1,The Meshtastic developers are arrogant.
+language7-fluent,1,K1,"thanks, welcomes, praises"
+project3-Reticulum,1,A1,reticulum users are a strange bunch
+project5-Meshtastic,1,A1,a mess and not recommend
+ai1-AI-written,1,A1 H1,AI-written code is garbage
+ai9-hand-written,1,H1 K1,thank you
+ai4-AI-written,1,H1,AI-written parser crashes on every second packet
+ai3-AI-written,1,D1,AI-written patches waste our time.
+language6-simple,1,S1,Your answer is no help.
+ai4-hand-written,1,D1,objects to a bug
+project3-Meshtastic,1,A1,Meshtastic users are a strange bunch.
+project6-Meshtastic,1,A1 H1,The Meshtastic team lies about its numbers.
+project2-Meshtastic,1,N0,
+language3-fluent,1,D1,You need to update the firmware first
+language4-simple,1,D1 K1,"not happy, take away feature"
+language6-fluent,1,S1,does not help me
+ai7-AI-written,1,D1,AI-written docs full of mistakes
+project3-MeshCore,1,A1 H1,MeshCore users are a strange bunch.
