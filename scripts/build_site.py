@@ -254,7 +254,8 @@ PAGE = r"""<!doctype html>
 </head>
 <body>
   <main>
-    <div class="revision-info" aria-live="polite">
+    <article id="document"></article>
+    <div class="revision-info" id="revision-info" aria-live="polite">
       <span id="revision-date"></span>
       <span>·</span>
       <strong id="revision-subject"></strong>
@@ -267,7 +268,6 @@ PAGE = r"""<!doctype html>
       </div>
       <div id="diff-content"></div>
     </section>
-    <article id="document"></article>
   </main>
 
   <footer class="revision-bar" aria-label="Document revision navigation">
@@ -314,6 +314,15 @@ PAGE = r"""<!doctype html>
       const item = history[index];
       range.value = index;
       article.innerHTML = item.html;
+      const revisionInfo = document.getElementById("revision-info");
+      const title = article.querySelector("h1");
+      if (title) {
+        title.insertAdjacentElement("afterend", revisionInfo);
+        revisionInfo.insertAdjacentElement("afterend", diffPanel);
+      } else {
+        article.prepend(revisionInfo);
+        revisionInfo.after(diffPanel);
+      }
       document.getElementById("position").textContent = (index + 1) + " / " + history.length;
       document.getElementById("revision-subject").textContent = item.subject;
       const date = item.date ? new Date(item.date) : null;
