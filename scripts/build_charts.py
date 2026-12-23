@@ -6,6 +6,7 @@ The same files are used on GitHub and on the site.
 from __future__ import annotations
 
 import csv
+import datetime
 from html import escape
 from pathlib import Path
 
@@ -39,8 +40,17 @@ def column(x: float, top: float, width: float, base: float, cls: str, radius: fl
             f'h{width - 2 * r:.1f}q{r:.1f} 0 {r:.1f} {r:.1f}V{base:.1f}z"/>')
 
 
-def save(name: str, height: int, title: str, subtitle: str, description: str, body: list[str]) -> None:
+def fetched(name: str) -> str:
+    date = next(r["fetched"] for r in rows("fetched.csv") if r["file"] == name)
+    day = datetime.date.fromisoformat(date)
+    return f"{day.day} {day:%B %Y}"
+
+
+def save(name: str, height: int, title: str, subtitle: str, source: str, data_file: str,
+         description: str, body: list[str]) -> None:
     ASSETS.mkdir(exist_ok=True)
+    body = [*body, text(20, height + 8, f"{source}, fetched {fetched(data_file)}")]
+    height += 26
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} {height}" role="img" '
            f'aria-labelledby="t d"><title id="t">{escape(title)}</title><desc id="d">{escape(description)}</desc>'
            f'<style>{STYLE}</style><rect class="bg" width="{WIDTH}" height="{height}"/>'
@@ -75,6 +85,7 @@ def downloads() -> None:
     body.append(text(694, base - (base - top) * data[-1][1] / ceiling - 8, "71,154", "ink num", "end"))
     save("rns-downloads.svg", 336, "Four times the downloads in one year",
          "Monthly PyPI downloads of rns, April 2020 to November 2026",
+         "PyPI download log", "pypi_monthly.csv",
          "Monthly downloads stay under 10,000 until late 2024 and reach 71,154 in November 2026.", body)
 
 
@@ -98,6 +109,7 @@ def automation() -> None:
         body.append(text(centre, 320, names[row["period"][-2:]], "dim", "middle"))
     save("rns-automation.svg", 336, "The late-2026 growth came from build machines",
          "rns downloads by pip, uv and similar installers, July to November 2026",
+         "PyPI download log", "pypi_ci_monthly.csv",
          "CI downloads rose from 16,603 to 34,109 while other installs fell from 34,200 to 25,975.", body)
 
 
@@ -121,6 +133,7 @@ def commits() -> None:
              text(x - 8, top + 12, "“Carrier Switch”", "ink", "end"), text(x - 8, top + 30, "28 December 2025", "dim", "end")]
     save("qvist-commits.svg", 336, "He stepped back from the public, not from the code",
          "Mark Qvist’s commits to Reticulum per month, 2024 to November 2026",
+         "Git history", "qvist_commits_monthly.csv",
          "Commits per month are mostly under 100 before the December 2025 announcement and peak at 357 in May 2026.", body)
 
 
@@ -136,6 +149,7 @@ def concentration() -> None:
         y += 30
     save("maintainer-concentration.svg", y + 14, "The forks have the same problem as the original",
          "Share of non-merge commits by the busiest author, past 12 months",
+         "Git histories", "repo_activity.csv",
          "; ".join(f'{r["project"]} {float(r["lead_author_share_pct"]):.0f}%' for r in data), body)
 
 
