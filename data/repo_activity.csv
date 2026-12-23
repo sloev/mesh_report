@@ -1,0 +1,10 @@
+project,repository,license,first_commit,last_commit,non_merge_commits_12m,lead_author_commits_12m,lead_author_share_pct
+Reticulum,markqvist/Reticulum,Reticulum License,2016-05-29,2026-12-02,1160,1125,97.0
+rsReticulum,ratspeak/rsReticulum,Reticulum License,2026-05-06,2026-12-19,814,807,99.1
+Prns,KenAKAFrosty/prns,MIT or Apache-2.0,2026-05-26,2026-10-16,3682,3468,94.2
+MeshCore,meshcore-dev/MeshCore,MIT,2025-01-13,2026-12-10,1176,175,14.9
+Meshtastic firmware,meshtastic/firmware,GPL-3.0,2020-02-01,2026-12-23,2084,313,15.0
+microReticulum,attermann/microReticulum,Apache-2.0,2023-10-06,2026-11-10,158,129,81.6
+Reticulum-Go,Quad4-Software/Reticulum-Go,Reticulum License,2024-12-30,2026-12-20,1507,1489,98.8
+rns-rs,lelloman/rns-rs,Reticulum License,2026-02-07,2026-12-19,2791,2715,97.3
+Reticulum-rs,BeechatNetworkSystemsLtd/Reticulum-rs,MIT,2024-07-18,2026-11-11,145,81,55.9
