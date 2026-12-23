@@ -1,36 +1,34 @@
-# A Protocol Built to Survive Everything Except Its Own Community
+# Reticulum: What Has Happened and Where It Stands
 
-*Inside Reticulum: the cryptography-first networking stack that can run without the internet—and the very human fight over who gets to steer it*
+*The software, the disputes of 2025 and 2026, and the numbers behind them*
 
-This report is researched and written with the help of large language models (LLMs). Its sources are listed at the end, every edit is visible, and [corrections are welcome](https://github.com/sloev/mesh_report/issues).
+**Who wrote this:** AI did. No line here has been written by hand. The first version was generated with a large language model. Almost all of the current text was researched and written by Claude, an AI model made by Anthropic, at the request of the repository’s owner. “I” in the text means Claude. [More about how it was made](#who-wrote-what), and [corrections are welcome](https://github.com/sloev/mesh_report/issues).
 
-Reticulum is built on a disarmingly simple premise: what if a network didn’t need anyone’s permission to exist?
+Reticulum is free software for building networks that do not depend on the internet. It has no central servers and no central authority that hands out addresses. Each identity is a cryptographic key pair, and ordinary packets do not carry a source address. It runs over LoRa radio, packet radio, serial lines, WiFi, Ethernet, TCP, and I2P, and one network can mix them.
 
-No IP addresses handed out by regional registries. No central servers. No mandatory internet backbone, and no kill switch. Every identity on a Reticulum network is a cryptographic keypair; ordinary packets carry no source address; and the protocol itself is indifferent to what carries it. LoRa radio, packet radio, serial lines, WiFi, Ethernet, TCP tunnels, and I2P can all be stitched together into a single encrypted mesh. As its documentation puts it: “Reticulum is not one network. It is a tool for building thousands of networks.”
+Development depends heavily on one person. In the twelve months to 23 December 2026, 97% of the commits to the main implementation came from a single author.[^repos] Several of the disputes described here concern that dependence, the software’s license, and code written with AI.
 
-On paper, it is one of the most ambitious pieces of independent networking infrastructure built in the last decade. In practice, by late 2026, Reticulum has become a case study in a much older, much messier problem: you can engineer a protocol to survive the loss of every central server, and still leave it dependent on one person. In the twelve months to 23 December 2026, 97% of the commits to its reference implementation came from a single author.[^repos]
-
-## The Numbers at a Glance
+## Key Numbers
 
 Every figure from a live source in this report carries the date it was fetched. Downloads, stars, and node counts change daily, so read each one as a snapshot.
 
-| Measure | Value, date fetched | What it does and doesn’t show |
+| Measure | Value, date fetched | Notes |
 |---|---|---|
-| `rns` downloads from PyPI, 2026 to 22 December | 477,710<br>*23 Dec 2026* | Four times the 118,370 of all 2025. Downloads, not people.[^clickhouse] |
+| `rns` downloads from PyPI, 2026 to 22 December | 477,710<br>*23 Dec 2026* | Four times the 118,370 of all 2025. This counts downloads, not people.[^clickhouse] |
 | `rns` downloads, November 2026 | 71,154<br>*23 Dec 2026* | Ranked about 14,600th of 1.07 million packages downloaded that month.[^clickhouse] |
-| Share of installer downloads flagged as CI, November | 57%<br>*23 Dec 2026* | Up from 33% in July. More than half is automation.[^clickhouse] |
+| Share of installer downloads flagged as CI, November | 57%<br>*23 Dec 2026* | Up from 33% in July. CI means automated builds.[^clickhouse] |
 | Releases of `rns` on PyPI in 2026 | 44<br>*23 Dec 2026* | The previous record was 26, in 2022.[^pypi] |
 | Commits by the lead author, last 12 months | 97%<br>*23 Dec 2026* | Meshtastic and MeshCore are both at 15%.[^repos] |
 | GitHub stars | 7,900<br>*23 Dec 2026* | Meshtastic firmware has 8,800; MeshCore 4,300.[^stars] |
-| Public entry points listed as online | 98 of 160<br>*23 Dec 2026* | A volunteer directory, not a census of nodes.[^directory] |
+| Public entry points listed as online | 98 of 160<br>*23 Dec 2026* | From a volunteer directory. The total number of nodes is unknown.[^directory] |
 
-## The Architecture of Independence
+## What Reticulum Is
 
-Most “off-grid” radio projects—most famously Meshtastic and, more recently, MeshCore—are designed as products. You buy a cheap LoRa board, flash the firmware, pair it to your phone, pick your region, and start texting.
+Meshtastic and MeshCore, the two best-known LoRa mesh projects, are ready-made: you flash firmware to a cheap radio board, pair it with a phone, and send messages. Reticulum is a networking stack that other programs are built on.
 
-Reticulum is not a product; it is a networking stack—closer to a language than an app. Running in user space (no special kernel privileges required), the reference implementation (RNS, about 63,000 lines of Python on 23 December 2026[^repos]) builds end-to-end encrypted, multi-hop routing using established primitives: X25519 key exchange, Ed25519 signatures, HKDF, SHA-256/512, AES-256, and HMAC-SHA256, with a pure-Python fallback for portability.
+The reference implementation, RNS, was about 63,000 lines of Python on 23 December 2026.[^repos] It runs as an ordinary program, without special system privileges, and provides end-to-end encryption and routing over multiple hops. It uses X25519, Ed25519, HKDF, SHA-256/512, AES-256, and HMAC-SHA256.
 
-The documented overheads are small enough for very slow radio:[^manual]
+The manual gives these figures:[^manual]
 
 | Property | Documented value |
 |---|---|
@@ -44,24 +42,24 @@ The documented overheads are small enough for very slow radio:[^manual]
 
 These are the project’s own figures. I found no independent measurement of them. OpenAlex, a scholarly index, returned eight works for the phrase “reticulum network stack” on 23 December 2026, mostly preprints and working papers.[^openalex] The most direct comparison of Reticulum, Meshtastic, and MeshCore, a December 2026 working paper, is qualitative and reports no measurements.[^towers]
 
-On top of that stack sits a surprisingly broad ecosystem of tools:
+Programs built on it include:
 
-- **LXMF:** Encrypted, store-and-forward messaging designed for intermittent, ultra-low-bandwidth links.
-- **LXST:** Real-time voice, push-to-talk, and telephony (constrained by radio bandwidth).
-- **Nomad Network & Retipedia:** Decentralized, text-based browsing and offline knowledge hosting (including full Wikipedia .zim archives).
-- **rngit:** Distributed Git hosting and collaboration directly over Reticulum, complete with signed release manifests.
-- **Remote administration:** Utilities like rnsh (remote shell), rnx (remote execution), and rncp (file transfer) built to operate over slow, unreliable links.
+- **LXMF:** encrypted messaging that stores messages and forwards them later.
+- **LXST:** real-time voice and push-to-talk.
+- **Nomad Network and Retipedia:** text pages and offline reading, including Wikipedia archives.
+- **rngit:** Git hosting over Reticulum, with signed releases.
+- **rnsh, rnx, and rncp:** remote shell, remote commands, and file transfer.
 - **Phone and desktop clients:** By 23 December 2026, release files for Sideband had been downloaded about 143,000 times from GitHub, and those for Columba, a newer Android client, about 141,000 times.[^stars]
 
-In 2016, creator Mark Qvist dedicated the protocol itself to the public domain. For roughly a decade, he built almost all of it alone—unpaid by any corporate sponsor or foundation—alongside the Zen of Reticulum, which rejects “landlord” infrastructure and privileged network positions. Yet there is no formal RFC or specification: the manual calls the Python implementation and its API reference “the only complete repository, and final authority on how Reticulum actually functions.”[^manual]
+The project’s README says its creator, Mark Qvist, dedicated the protocol to the public domain in 2016.[^readme] There is no formal specification. The manual calls the Python implementation and its API reference “the only complete repository, and final authority on how Reticulum actually functions.”[^manual]
 
-## The Four Fractures
+## The Disputes
 
-### 1. The License Split
+### 1. The License
 
 On 15 April 2025, Qvist added two restrictions to the reference license: no use in systems designed to purposefully harm humans, and no use in creating AI or machine-learning training datasets.[^license]
 
-The packaging fallout is on the record:
+This is where the software is packaged:
 
 | Channel | Status |
 |---|---|
@@ -73,21 +71,21 @@ The packaging fallout is on the record:
 
 *Package status checked 23 December 2026.*
 
-Alpine shows what a stalled package costs in practice. Version 1.0.0 predates the April 2026 fix for a critical security flaw described below.
+The Alpine version, 1.0.0, is older than the April 2026 fix for a security flaw described below.
 
-Whether the license conflicts with the GPL is disputed. Contributors argued in April 2025 that combining the two violates one or the other; Qvist replied, “No, that’s incorrect. You can do that just fine.”[^discussion790] Critics also see a structural contradiction: a public-domain protocol paired with a restricted reference implementation functions like a single-vendor bottleneck one layer down.
+Whether the license conflicts with the GPL is disputed. Contributors argued in April 2025 that combining the two violates one or the other; Qvist replied, “No, that’s incorrect. You can do that just fine.”[^discussion790] The protocol is in the public domain, but the only complete implementation, by the manual’s own description, has the restricted license.
 
-The license has nonetheless gained adopters. Reticulum-Go moved to it on 19 September 2026, and rsReticulum and rns-rs also ship under it.[^golicense][^repos]
+Other projects have adopted the license. Reticulum-Go moved to it on 19 September 2026, and rsReticulum and rns-rs also ship under it.[^golicense][^repos]
 
-### 2. The “Carrier Switch,” Ports, and Repo Forensics
+### 2. The “Carrier Switch” and Other Implementations
 
 On 28 December 2025, after RNS 1.0.0, Qvist announced the “Carrier Switch”: GitHub became a read-only mirror, and support, issue responses, and public discussion ended. “This is not a temporary break,” he wrote.[^carrier]
 
-It was a withdrawal from the public, not from the code. He has since made more commits in one year than in any before it, 357 of them in May 2026 alone, and he still posts regularly on the community forum (commits counted 23 December 2026).[^repos]
+Development continued. Qvist has made more commits in 2026 than in any earlier year, including 357 in May (counted 23 December 2026). He also still posts on the community forum.[^repos]
 
 ![Column chart of Mark Qvist's monthly commits to Reticulum from 2024 to November 2026. Most months before the December 2025 Carrier Switch are under 100. The peak is 357 in May 2026.](assets/qvist-commits.svg)
 
-Alternative implementations multiplied, in Rust, C++, Go, Zig, and JavaScript. The most visible ones look like this:
+There are other implementations in Rust, C++, Go, Zig, and JavaScript. These are some of them, next to the original:
 
 | Project | Language | License | First commit | Commits, 12 months | Busiest author |
 |---|---|---|---|---|---|
@@ -101,13 +99,13 @@ Alternative implementations multiplied, in Rust, C++, Go, Zig, and JavaScript. T
 
 *Non-merge commits, 23 December 2025 to 23 December 2026. Repositories fetched 23 December 2026.*[^repos]
 
-The table complicates the usual argument. Forks are often offered as the cure for depending on one maintainer, but most of these depend on one maintainer too.
+Most of these projects also depend on one person.
 
 ![Bar chart of the busiest author's share of commits over 12 months. Seven Reticulum implementations range from 56% to 99%. Meshtastic firmware and MeshCore are both at 15%.](assets/maintainer-concentration.svg)
 
-**rsReticulum** tracks upstream closely. Its v1.6.0 of 16 December 2026 follows Python RNS 1.6.2, and v1.6.1 came three days later.[^rsreticulum]
+**rsReticulum** follows the Python version closely. Its v1.6.0 of 16 December 2026 follows Python RNS 1.6.2, and v1.6.1 came three days later.[^rsreticulum]
 
-**Prns is the flashpoint.** In September 2026, Qvist attacked it in a manual chapter, *Brandolini’s Reference*, and a forum post, *A gentle look at Prns*.[^brandolini][^gentle] I checked the central claims against the repository as it stood on 23 December 2026:
+**Prns** has caused the most argument. In September 2026, Qvist criticized it in a manual chapter, *Brandolini’s Reference*, and a forum post, *A gentle look at Prns*.[^brandolini][^gentle] I checked some of his claims against the repository as it stood on 23 December 2026:
 
 | Claim by Qvist | What the repository shows |
 |---|---|
@@ -117,17 +115,17 @@ The table complicates the usual argument. Forks are often offered as the cure fo
 | The license file carries no RNS copyright notice | Still true. The README does credit and link RNS. |
 | The “89×” benchmark used a crippled baseline | Prns has since retested against stock, interpreted RNS 1.5.4 (see below). |
 
-That retest matters, because the critique is often repeated without it. In October 2026, Prns published results against the stock, interpreted version that Qvist said was the fair comparison. The peak went up, to 110×, while the median across 30 comparisons is 9.6× and the lowest is 1.02× (as published on 23 December 2026). Prns itself notes that these are loopback measurements, “not promised radio or application speedups.”[^prnsbench] No third party appears to have reproduced them.
+In October 2026, Prns published results against the stock, interpreted version that Qvist said was the fair comparison. The highest result was 110×, the median across 30 comparisons was 9.6×, and the lowest was 1.02× (as published on 23 December 2026). Prns itself notes that these are loopback measurements, “not promised radio or application speedups.”[^prnsbench] I found no independent test of them.
 
-Two further facts deserve weight. Qvist says his forum analysis was itself produced by a language model in about 35 minutes and posted “without further human oversight,” as deliberate mimicry.[^gentle] And Prns’s public repository had no commits after 16 October 2026 when I fetched it on 23 December 2026.[^repos] Whether it is an unlawful derivative, as Qvist argues, is a legal question no court has considered.
+Qvist says his forum analysis was itself produced by a language model in about 35 minutes and posted “without further human oversight,” as deliberate mimicry.[^gentle] Prns’s public repository had no commits after 16 October 2026 when I fetched it on 23 December 2026.[^repos] Qvist argues that Prns is an unlawful copy. I found no court case about it.
 
-### 3. Governance vs. Independence
+### 3. The Developer Summit
 
 On 18 November 2026, an organizer posting as lava invited developers to a “Reticulum Developer Summit 2026/27,” with a survey run through the critical infrastructure lab at Utrecht University and the University of Amsterdam.[^summit] Qvist said nobody had raised the idea with him first. Critics counted 6 of 9 proposed topics (67%) as governance-oriented, including “a Reticulum Foundation to manage and distribute funds for developers.”[^labthread]
 
 Qvist said that a survey option labelled “Governance” disappeared between his first post and his attempt to screenshot it.[^summit] I found no archived copy of the survey that would settle the point.
 
-On funding, the record requires tight caveats:
+Claims about the lab’s funding were part of the argument:
 
 | Claim | What can be verified |
 |---|---|
@@ -139,19 +137,19 @@ On funding, the record requires tight caveats:
 
 *Funding records checked 23 December 2026.*
 
-The same people have run hands-on Reticulum workshops in Amsterdam, The Hague, Utrecht, and Linz.[^newsletter] Qvist called that work “perfectly awesome, and incredibly helpful”; his objection was to the summit’s topics.[^labthread] On 21 November 2026, he signed off: “I’ll go see if I can find a rock to stare at.”[^labthread]
+The same people have run hands-on Reticulum workshops in Amsterdam, The Hague, Utrecht, and Linz.[^newsletter] Qvist called that work “perfectly awesome, and incredibly helpful”; his objection was to the summit’s topics.[^labthread] On 21 November 2026, he wrote: “I’ll go see if I can find a rock to stare at.”[^labthread]
 
-### 4. Commerce, Tactical Radios, and Tokens
+### 4. Companies and a Token
 
-**Beechat** builds a commercial, MIT-licensed Rust stack for its Kaonic tactical radio. It was one of 150 companies chosen from more than 3,600 applicants for NATO’s DIANA 2026 accelerator, and in June 2026 it announced a collaboration with Savox.[^diana][^savox] Both facts come from company announcements. Users have reported serious bugs in the open-source stack and slow review of fixes.[^beechatbugs] The use also sits awkwardly beside the reference license’s no-harm clause, which does not bind an independent MIT implementation.
+**Beechat** builds a commercial, MIT-licensed Rust stack for its Kaonic tactical radio. It was one of 150 companies chosen from more than 3,600 applicants for NATO’s DIANA 2026 accelerator, and in June 2026 it announced a collaboration with Savox.[^diana][^savox] Both facts come from company announcements. Users have reported serious bugs in the open-source stack and slow review of fixes.[^beechatbugs] The reference license forbids use in systems designed to harm people, but Beechat’s stack is a separate implementation under the MIT license.
 
 **Ratspeak** launched $RATSPEAK on Base in May 2026, with a fixed supply of 100 billion, according to its page on 23 December 2026. Linked holders get perks such as a larger offline inbox.[^ratspeak] The operators of rns.moscow object that priority access for a tradeable token “brings back exactly that ‘landlord’” (translated from Russian).[^moscow] Ratspeak says the software stays free and “will never be gated behind a token paywall.”[^ratspeak]
 
-The same group has also strengthened the shared code. Its developer defidude found the decompression-bomb flaw fixed in RNS 1.1.9.[^changelog]
+Ratspeak’s developer defidude also found the decompression-bomb flaw fixed in RNS 1.1.9.[^changelog]
 
-## Security: Two Critical Fixes, No Published Audit
+## Security
 
-The conflict over governance tends to crowd out a more practical question: how well has the code been checked?
+Two serious flaws were fixed in 2026:
 
 | Release | Date | Flaw |
 |---|---|---|
@@ -162,11 +160,9 @@ One user said they built a working exploit for the second flaw within two days, 
 
 On 23 December 2026, neither flaw had an entry under `rns` in the OSV vulnerability database, so automated scanners that rely on it will not warn anyone still running an old version.[^osv] I found no published external security audit. A document that calls itself one circulated in June 2026 and was dismissed by the maintainers as machine-generated, though the forum’s admin conceded it contained “some valid criticisms.”[^audit]
 
-This is not unique to Reticulum. Meshtastic had its own serious failure in CVE-2025-52464, where vendor flashing procedures produced duplicated private keys.[^meshtasticcve] The difference is that it received a public identifier.
+Meshtastic has also had a serious flaw: some vendors’ flashing procedures produced duplicate private keys. That one was given a public identifier, CVE-2025-52464.[^meshtasticcve]
 
-## Test Vectors, Downloads, and GitHub Activity: What’s Actually Measurable
-
-One reason Reticulum arguments loop is that telemetry is patchy. More of it exists than either side tends to cite.
+## Usage and Testing
 
 ### Downloads
 
@@ -182,13 +178,13 @@ One reason Reticulum arguments loop is that telemetry is patchy. More of it exis
 
 *PyPI downloads, including mirrors, through 22 December 2026. Fetched 23 December 2026.*[^clickhouse] The Meshtastic and MeshCore packages are only companion tools for devices that run separate firmware, so these rows do not compare user bases.
 
-The growth is real, but its cause is less flattering than the curve. Between July and November 2026, installs flagged as CI doubled while the rest fell by a quarter.
+Part of the recent growth is automated. Between July and November 2026, installs flagged as CI doubled while the rest fell by a quarter.
 
 ![Grouped column chart of rns downloads by installers from July to November 2026. Downloads flagged as CI rise from 16,600 to 34,100 while the rest fall from 34,200 to 26,000.](assets/rns-automation.svg)
 
 In the 30 days to 21 December 2026, `rns` was downloaded 70,174 times (fetched 23 December 2026). Installers flagged as CI made up 43%, other installer runs 34%, and mirrors, browsers, and unidentified clients the remaining 23%. Even the 23,908 unflagged installs are an upper bound on human activity, since containers and scripts often go unflagged.[^clickhouse]
 
-**Rust** is much smaller. By 23 December 2026, the most-downloaded crate had 6,820 downloads over its lifetime, about three days of `rns` traffic on PyPI:
+**Rust** packages are downloaded far less. By 23 December 2026, the most-downloaded crate had 6,820 downloads over its lifetime, about three days of `rns` traffic on PyPI:
 
 | Crate family | Crates | Downloads, all time | Downloads, 90 days |
 |---|---|---|---|
@@ -199,21 +195,21 @@ In the 30 days to 21 December 2026, `rns` was downloaded 70,174 times (fetched 2
 
 *Totals add up every crate in a family, so one build can count several times. Fetched 23 December 2026.*[^crates] My searches found no rsReticulum crate there. In JavaScript, `@reticulum/core` had 7,832 npm downloads in the 30 days to 21 December 2026.[^npm]
 
-### Version drift
+### Versions in use
 
-RNS 1.6.2 made network stamps, a proof-of-work defence against spam, mandatory. Nodes older than 1.6 can still relay traffic but cannot communicate with nodes that enforce them.[^changelog] In the 30 days to 21 December 2026, 38% of installer downloads still fetched a version older than 1.6. That includes pinned builds, but it is the best available signal that the network is running on both sides of a compatibility break.[^clickhouse]
+RNS 1.6.2 made network stamps, a proof-of-work defence against spam, mandatory. Nodes older than 1.6 can still relay traffic but cannot communicate with nodes that enforce them.[^changelog] In the 30 days to 21 December 2026, 38% of installer downloads still fetched a version older than 1.6. Some of those may be automated builds fixed to an old version, so this does not show how many running nodes are out of date.[^clickhouse]
 
 ### Test vectors and specifications
 
-A FOSDEM 2026 session led by Jobi Jara Kroese set out to agree on a draft specification and “an initial conformance/test-vector plan.”[^fosdem] Nearly eleven months later, on 23 December 2026, there is still no widely adopted, canonical conformance suite. The reference repository has unit tests, but they test the Python code, not other implementations. Community efforts like thatSFguy/reticulum-specifications (132 commits from May 2026 to 23 December 2026) document wire-level constants without official standing.[^repos] Qvist’s position is unchanged: “The reference implementation is the specification.”[^summit]
+A FOSDEM 2026 session led by Jobi Jara Kroese set out to agree on a draft specification and “an initial conformance/test-vector plan.”[^fosdem] As of 23 December 2026, I found no widely used conformance test suite. The reference repository has unit tests, but they test the Python code, not other implementations. Community efforts like thatSFguy/reticulum-specifications (132 commits from May 2026 to 23 December 2026) document the protocol unofficially.[^repos] Qvist’s position is: “The reference implementation is the specification.”[^summit]
 
 ### Active nodes
 
-Nobody knows how many Reticulum nodes exist, partly by design: a network that hides its participants is hard to count. The nearest proxies are a volunteer directory with 98 public entry points online on 23 December 2026, and Qvist’s remark that one backbone node held over 800 inbound connections on 11 November 2026, about 550 of which he judged to be an attack.[^directory][^sausage]
+Nobody knows how many Reticulum nodes exist, because the network has no central list. Two partial figures are a volunteer directory with 98 public entry points online on 23 December 2026, and Qvist’s remark that one backbone node held over 800 inbound connections on 11 November 2026, about 550 of which he judged to be an attack.[^directory][^sausage]
 
-## Inside the Forums: A Short History of Tone and Content
+## The Forum
 
-The main hub, rns.recipes, is an active, deeply technical—and routinely combative—micro-community. On 23 December 2026, its six boards held 534 threads (General 188, Help 170, Showcase 74, Off-topic 56, Regional 27, Build Guides 19) and roughly 3,900 replies.[^forum] The five busiest threads show where the energy goes:
+Much of the public discussion happens on rns.recipes. On 23 December 2026, its six boards held 534 threads (General 188, Help 170, Showcase 74, Off-topic 56, Regional 27, Build Guides 19) and roughly 3,900 replies.[^forum] The five threads with the most replies were:
 
 | Thread | Started by | Replies |
 |---|---|---|
@@ -225,17 +221,16 @@ The main hub, rns.recipes, is an active, deeply technical—and routinely combat
 
 *Reply counts on 23 December 2026.*
 
-Three patterns stand out:
+From the threads I read:
 
-- **High signal, high friction:** Qvist’s *This Is Not a Teahouse* ethos sets an intentionally steep social barrier. Moderators and regulars frequently match bluntness with sarcasm or hostility, and both the Prns announcement and the follow-up summit thread ended up locked.
-- **Identity paradox:** Demanding a known handle or identity hash for credibility clashes with a stack whose selling point is cryptographic unlinkability.
-- **Operational fallout after 1.6:** During the November 2026 spam surge, one of Qvist’s interfaces filtered 50.44 MB of traffic against 787 KB of useful data, a 64:1 ratio on a single interface rather than a network-wide census (posted 15 November 2026).[^tsunami] Users have since reported stamp-generation timeouts and messages that fail to arrive.
+- **Tone:** My impression, not a measurement, is that arguments often turn sarcastic or hostile. The [Prns announcement](https://rns.recipes/forum/off-topic/introducing-prns-high-performance-reticulum-built-to-run-on-any-device-and-how-you-can-help) and the [summit invitation](https://rns.recipes/forum/general/reticulum-developer-summit-202627) are both locked.
+- **Spam and version 1.6:** In November 2026, one of Qvist’s interfaces filtered 50.44 MB of traffic against 787 KB of useful data (posted 15 November 2026).[^tsunami] That is one interface, not the whole network. At least one user has since [reported timeouts](https://rns.recipes/forum/help/log-error-stamp-generation-timeout) when generating the new stamps.
 
-Interest from outside is growing too. Reticulum discussions reached 349 points on Hacker News in January 2026 and 232 in August, and a comparison of all three mesh systems reached 377 in May (scores on 23 December 2026).[^hn]
+On Hacker News, Reticulum discussions reached 349 points in January 2026 and 232 in August, and a comparison of all three mesh systems reached 377 in May (scores on 23 December 2026).[^hn]
 
-## Why Meshtastic and MeshCore Won the Room
+## Compared with Meshtastic and MeshCore
 
-Meshtastic and MeshCore didn’t beat Reticulum on cryptography; they won on logistics: retail boards, presets, app-store apps, and self-organizing local clubs.
+Meshtastic and MeshCore have far more visible nodes. Ready-made boards and phone apps probably explain much of that, but I have not measured it.
 
 | Network | What was counted | Nodes |
 |---|---|---|
@@ -246,25 +241,35 @@ Meshtastic and MeshCore didn’t beat Reticulum on cryptography; they won on log
 
 *These rows measure different things. Maps count devices that opt in or are heard by a gateway; the Reticulum figure counts internet entry points, not nodes. Fetched 23 December 2026.*[^maps][^directory]
 
-Of the MeshCore nodes heard in the 30 days to 23 December 2026, 91% are repeaters: infrastructure, not people. MeshCore’s team claimed more than 100,000 app users in April 2026.[^split]
+Of the MeshCore nodes heard in the 30 days to 23 December 2026, 91% are repeaters, which relay traffic for others. MeshCore’s team claimed more than 100,000 app users in April 2026.[^split]
 
-But neither rival is proof that popularity settles governance. In April 2026, MeshCore’s core team publicly split from Andy Kirby, accusing him of filing for the MeshCore trademark without telling them and of not disclosing extensive use of AI-generated code.[^split] By July the team put the cost of contesting the UK and EU filings at around US$18,000 and said it had already spent more than US$15,000.[^savemeshcore] This is the team’s account; I found no detailed public reply from Kirby and no reported outcome.
+MeshCore has had a dispute of its own. In April 2026, MeshCore’s core team publicly split from Andy Kirby, accusing him of filing for the MeshCore trademark without telling them and of not disclosing extensive use of AI-generated code.[^split] By July the team put the cost of contesting the UK and EU filings at around US$18,000 and said it had already spent more than US$15,000.[^savemeshcore] This is the team’s account; I found no detailed public reply from Kirby and no reported outcome.
 
-AI-written code, disputed ownership, and one person holding a key asset: the arguments are Reticulum’s, almost word for word. What differs is resilience. In the year to 23 December 2026, MeshCore had 199 commit authors and Meshtastic 175. Reticulum had six.[^repos]
+The number of contributors also differs. In the year to 23 December 2026, MeshCore had 199 commit authors and Meshtastic 175. Reticulum had six.[^repos]
 
-## The Three Futures
+## What Might Happen Next
 
-Reticulum already has pieces of a smoother ramp—flasher.rns.moscow, MeshChatX, flashable hardware—waiting to be assembled without touching the wire protocol. Left unresolved, the social layer points toward one of three outcomes. The ranking is my judgment; the signals are things anyone can check.
+This section is my opinion. The last column lists signs that anyone can check.
 
-| Future | What it looks like | Signal to watch |
+| Possibility | What it looks like | Sign to watch for |
 |---|---|---|
-| **Gradual drift** (most likely) | Ports follow upstream at different speeds and slowly stop interoperating | The share of installs older than 1.6 stays above a third by mid-2027 |
-| **Institutional capture** | A foundation or vendor becomes the practical authority | Funding or a specification is announced without the reference author |
-| **Reference freeze** | Development stops, with no one ready to take over | Three months without a commit, in a project with six commit authors in the year to 23 December 2026 |
+| **Slow drift** (most likely, in my view) | Implementations update at different speeds and gradually stop working together | The share of installs older than 1.6 stays above a third by mid-2027 |
+| **Outside control** | A foundation or vendor becomes the practical authority | Funding or a specification is announced without the reference author |
+| **Development stops** | The main author stops, with no one ready to take over | Three months without a commit, in a project with six commit authors in the year to 23 December 2026 |
 
-The remedies are still straightforward: publish the test vectors promised at FOSDEM, assign public identifiers to security flaws, fund a triager and an independent audit separately from protocol veto power, and document succession. The code can survive almost anything; the open question is whether coordination can.
+Some things would help: shared test vectors, public identifiers for security flaws, an independent audit, and a plan for who takes over if the main author stops.
 
 ## Method and Limits
+
+### Who wrote what
+
+- **First version (23 December 2026):** committed by the repository’s owner, who says it was generated with a large language model. It listed no sources.
+- **Every version since:** researched, written, and committed by Claude. The owner asked for the changes and chose the direction, such as adding statistics, dates, and plainer language.
+- **Charts, scripts, and this website:** also made with AI.
+- **Checking:** Claude checked claims against the sources listed below. Some general descriptions have no source note. No human expert has reviewed it. AI can misread sources, so follow the links before relying on a claim.
+- **Every edit** is in the [change history](https://github.com/sloev/mesh_report/commits/main/README.md), and “Show changes” on the website marks them in the text.
+
+### How the numbers were collected
 
 - **Dates:** All live sources were fetched on 23 December 2026. “Fetched” is when I took the number; a period such as “November 2026” is what the number covers.
 - **Package data** comes from the public PyPI download log, crates.io, and npm. The figures can be regenerated with `scripts/collect_data.py`, and the results are in the [data folder](https://github.com/sloev/mesh_report/tree/main/data).
@@ -273,8 +278,9 @@ The remedies are still straightforward: publish the test vectors promised at FOS
 - **Forum evidence** shows what people said, not whether it is true. Vocal posters are not a sample of users.
 - **Vendor and project claims** are attributed to whoever made them. I did not test any hardware or benchmark.
 
-### Corrected in this edition
+### Corrections
 
+- Uncited claims from the first version were removed: that unnamed critics call the license contradictory, that Qvist worked unpaid and almost alone for a decade, and that messages fail to arrive after version 1.6.
 - Debian did not flag an existing package as non-free. A volunteer abandoned an attempt to package it.
 - The Prns benchmark no longer rests on the baseline Qvist criticized.
 - The Internet Society Foundation grant is confirmed by the funder, and ended in 2024.
@@ -283,13 +289,14 @@ The remedies are still straightforward: publish the test vectors promised at FOS
 
 ---
 
-*This essay is an analysis of the Reticulum ecosystem and its community. Contested claims are attributed, and measurements that could not be verified are identified as such.*
+*Disputed claims are attributed to the people who made them.*
 
 [^repos]: Computed from full clones of each public repository on 23 December 2026. See [repo_activity.csv](https://github.com/sloev/mesh_report/blob/main/data/repo_activity.csv) and [qvist_commits_monthly.csv](https://github.com/sloev/mesh_report/blob/main/data/qvist_commits_monthly.csv).
 [^clickhouse]: PyPI download log, queried through [ClickHouse’s public dataset](https://clickpy.clickhouse.com/dashboard/rns). Queries are in [collect_data.py](https://github.com/sloev/mesh_report/blob/main/scripts/collect_data.py). As a cross-check, [PyPI Stats](https://pypistats.org/packages/rns) reports 57,633 downloads in the last month with mirrors excluded. Fetched 23 December 2026.
 [^pypi]: [rns on PyPI](https://pypi.org/project/rns/#history), release history. Fetched 23 December 2026.
 [^stars]: GitHub stars and release downloads as reported by [Shields.io](https://shields.io/) for [Reticulum](https://github.com/markqvist/Reticulum), [Meshtastic firmware](https://github.com/meshtastic/firmware), [MeshCore](https://github.com/meshcore-dev/MeshCore), [Sideband](https://github.com/markqvist/Sideband), and [Columba](https://github.com/torlando-tech/columba). Rounded. Fetched 23 December 2026.
 [^directory]: [Reticulum Interface Directory](https://directory.rns.recipes/), user-submitted interfaces. Fetched 23 December 2026.
+[^readme]: Reticulum, [README](https://github.com/markqvist/Reticulum/blob/master/README.md). Read 23 December 2026.
 [^manual]: [Understanding Reticulum](https://reticulum.network/manual/understanding.html) and [What is Reticulum?](https://reticulum.network/manual/whatis.html), Reticulum manual. Read 23 December 2026.
 [^openalex]: [OpenAlex search](https://api.openalex.org/works?search=%22reticulum%20network%20stack%22) for the exact phrase. Fetched 23 December 2026.
 [^towers]: Zachary Perlman, [When the Towers Go Down](https://doi.org/10.5281/zenodo.25263619), working paper, 15 December 2026. Read 23 December 2026.

@@ -83,8 +83,8 @@ def downloads() -> None:
         if month.endswith("-01"):
             body.append(text(x, 320, month[:4]))
     body.append(text(694, base - (base - top) * data[-1][1] / ceiling - 8, "71,154", "ink num", "end"))
-    save("rns-downloads.svg", 336, "Four times the downloads in one year",
-         "Monthly PyPI downloads of rns, April 2020 to November 2026",
+    save("rns-downloads.svg", 336, "Monthly downloads of rns",
+         "From PyPI, April 2020 to November 2026",
          "PyPI download log", "pypi_monthly.csv",
          "Monthly downloads stay under 10,000 until late 2024 and reach 71,154 in November 2026.", body)
 
@@ -107,7 +107,7 @@ def automation() -> None:
                 body.append(text(centre + (-2 if offset < 0 else 2), y - 7, f"{value / 1000:.1f}K", "ink num",
                                  "end" if offset < 0 else "start"))
         body.append(text(centre, 320, names[row["period"][-2:]], "dim", "middle"))
-    save("rns-automation.svg", 336, "The late-2026 growth came from build machines",
+    save("rns-automation.svg", 336, "Automated and other installs of rns",
          "rns downloads by pip, uv and similar installers, July to November 2026",
          "PyPI download log", "pypi_ci_monthly.csv",
          "CI downloads rose from 16,603 to 34,109 while other installs fell from 34,200 to 25,975.", body)
@@ -131,8 +131,8 @@ def commits() -> None:
     x = 62 + 24 * step
     body += [f'<line class="mark" x1="{x:.1f}" x2="{x:.1f}" y1="{top}" y2="{base}"/>',
              text(x - 8, top + 12, "“Carrier Switch”", "ink", "end"), text(x - 8, top + 30, "28 December 2025", "dim", "end")]
-    save("qvist-commits.svg", 336, "He stepped back from the public, not from the code",
-         "Mark Qvist’s commits to Reticulum per month, 2024 to November 2026",
+    save("qvist-commits.svg", 336, "Mark Qvist’s commits to Reticulum",
+         "Per month, 2024 to November 2026",
          "Git history", "qvist_commits_monthly.csv",
          "Commits per month are mostly under 100 before the December 2025 announcement and peak at 357 in May 2026.", body)
 
@@ -147,8 +147,8 @@ def concentration() -> None:
                  f'<path class="a" d="M180 {y}h{width - 4:.1f}q4 0 4 4v12q0 4 -4 4h{-(width - 4):.1f}z"/>',
                  text(180 + width + 9, y + 15, f"{share:.0f}%", "ink num")]
         y += 30
-    save("maintainer-concentration.svg", y + 14, "The forks have the same problem as the original",
-         "Share of non-merge commits by the busiest author, past 12 months",
+    save("maintainer-concentration.svg", y + 14, "Share of commits by the busiest author",
+         "Non-merge commits, past 12 months",
          "Git histories", "repo_activity.csv",
          "; ".join(f'{r["project"]} {float(r["lead_author_share_pct"]):.0f}%' for r in data), body)
 
