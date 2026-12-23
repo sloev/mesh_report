@@ -140,7 +140,7 @@ If a swap changes more than 5% of a model's labels, that model is not used for t
 
 ### Test with known answers
 
-Before any real post is labelled, the panel labels 100 invented posts whose answers follow from the rules, including sarcasm, friendly swearing, and harsh but fair criticism of code. The posts, the expected answers, and each model's score are published. Claude writes them, so they test whether the rules are followed, not whether the rules are right.
+Before any real post is labelled, the panel labels 100 invented posts whose answers follow from the rules, including sarcasm, friendly swearing, and harsh but fair criticism of code. The posts, the expected answers, and each model's score are published. Claude writes them, so they test whether the rules are followed, not whether the rules are right. The [posts and answers](study/known_answers.csv), the [prompt](study/prompt_100.md), and the [scoring script](study/score.py) are ready. A Claude that wrote the posts does not take the test; a fresh one does.
 
 **What readers get:** the rules, the full instructions given to the models, their exact versions and settings, the code, the word list, the invented test posts, all test results, and counts per rule. Each number in the results names the rule and sample behind it.
 
@@ -177,6 +177,7 @@ The owner does not open the unpublished posts.
 1. Names are replaced in the page before the screenshot is taken. Drawing a box on a finished picture can leave the name recoverable.
 2. Also removed: avatars, identity hashes, exact times, email addresses, links, @mentions, signatures, and quoted text.
 3. A program checks the result for every known username. A model run on our own machine then looks for what a program misses, such as nicknames, real names, places, call signs, or "as I wrote in my project". Some may still slip through.
+   The [program](study/redact.py) passes its [26 invented test cases](study/test_redact.py), but it cannot recognise a nickname, a first name, or a project name it has not been given.
 4. Only after this is the text sent to the panel. Some models are run by outside companies, so only services that say they do not train on what they receive are used.
 5. A post whose text itself reveals the writer is dropped and counted as dropped.
 
@@ -202,5 +203,6 @@ The owner does not open the unpublished posts.
 - [x] The owner approves this plan
 - [ ] The panel is chosen, and access to each model is arranged
 - [ ] The panel passes the test with known answers and the bias tests
-- [ ] Removing names is tested on invented posts
+- [x] Removing names by program is tested on invented posts
+- [ ] The second check, for nicknames, real names, and places, is built and tested
 - [ ] rns.recipes' administrator is told about the study and can object
