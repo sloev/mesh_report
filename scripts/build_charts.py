@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Draw the report's charts as standalone SVGs from the CSV files in data/.
 
-Each SVG carries its own light and dark colours, so the same file works on
-GitHub and on the site.
+The same files are used on GitHub and on the site.
 """
 from __future__ import annotations
 
@@ -16,13 +15,11 @@ ASSETS = ROOT / "assets"
 WIDTH = 720
 
 STYLE = """
-.bg{fill:#f7f9f8}.ink{fill:#14211f}.dim{fill:#566662}.grid{stroke:#d9e1de;stroke-width:1}
-.a{fill:#008878}.b{fill:#d9601a}.mark{stroke:#566662;stroke-width:1.5;stroke-dasharray:6 4}
-text{font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:13px}
+.bg{fill:#fdfdfb}.ink{fill:#3a3a38}.dim{fill:#6b6b67}.grid{stroke:#e4e4df;stroke-width:1}
+.a{fill:#555552}.b{fill:#a3a39d}.mark{stroke:#6b6b67;stroke-width:1.5;stroke-dasharray:6 4}
+text{font-family:"Source Serif 4",Georgia,"Times New Roman",serif;font-size:14px}
 .title{font-size:17px;font-weight:600}.num{font-variant-numeric:tabular-nums}
 @media (max-width:520px){text{font-size:18px}.title{font-size:23px}}
-@media (prefers-color-scheme:dark){.bg{fill:#101817}.ink{fill:#e6eeeb}.dim{fill:#9aaba6}
-.grid{stroke:#263431}.a{fill:#2ba598}.b{fill:#e0702f}.mark{stroke:#9aaba6}}
 """
 
 
