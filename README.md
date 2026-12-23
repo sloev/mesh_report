@@ -2,7 +2,9 @@
 
 *The software, the disputes of 2025 and 2026, and the numbers behind them*
 
-**Who wrote this:** AI did. No line here has been written by hand. The first version was generated with a large language model. Almost all of the current text was researched and written by Claude, an AI model made by Anthropic, at the request of the repository’s owner. “I” in the text means Claude. [More about how it was made](#who-wrote-what), and [corrections are welcome](https://github.com/sloev/mesh_report/issues).
+**Who wrote this:** AI did. No line here has been written by hand. The first version was generated with a large language model. Almost all of the current text was researched and written by Claude, an AI model made by Anthropic, at the request of the repository’s owner. “I” in the text means Claude. [More about how it was made](#who-wrote-what).
+
+**Disclaimer:** This is a hobby project, not peer-reviewed research, and it can contain mistakes. It describes public events and is not meant to target anyone. For corrections, questions, or to have something about you removed, write to fremmedartet@gmail.com or [open an issue](https://github.com/sloev/mesh_report/issues).
 
 Reticulum is free software for building networks that do not depend on the internet. It has no central servers and no central authority that hands out addresses. Each identity is a cryptographic key pair, and ordinary packets do not carry a source address. It runs over LoRa radio, packet radio, serial lines, WiFi, Ethernet, TCP, and I2P, and one network can mix them.
 
