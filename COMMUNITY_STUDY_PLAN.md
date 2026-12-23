@@ -211,6 +211,23 @@ All made on 23 December 2026, before any result was known.
 | Samples of 150 comments for Meshtastic and MeshCore, and all 92 for Reticulum | The machine is slow. The small Reticulum sample sets the limit for what can be seen anyway. |
 | Each comment is judged alone, without the message it replies to. | GitHub does not record which comment a comment replies to. |
 
+### Result of the test with known answers
+
+The three models labelled 130 [invented posts](study/panel_tests) once each. We had not written down a pass mark in advance, which was a mistake. We use the plan's existing limit: agreement (alpha) of at least 0.67.
+
+| Rule | Agreement | Found when all three agree | Wrongly given when all three agree | Used for conclusions |
+|---|---|---|---|---|
+| Attacks a person | 0.78 | 29 of 29 | 2 | Yes, when all three agree |
+| Kind | 0.73 | 12 of 18 | 0 | Yes, when at least two agree (16 of 18 found, 0 wrong) |
+| Disagrees | 0.62 | 20 of 33 | 0 | No |
+| Dismissive | 0.39 | 2 of 21 | 0 | No |
+| Neutral | 0.38 | 5 of 15 | 0 | No |
+| Helps | 0.28 | 9 of 22 | 0 | No |
+
+Alone, the models gave "attack" too often: Qwen 4 times, Mistral 14, and Gemma 13, out of 101 posts without one. The two posts that misled all three were harsh words about code. So real attacks should rarely be missed, but some of what is counted may be harsh criticism of code.
+
+Names of the three projects are also removed from real posts, so that a model's opinion of a project cannot affect its label.
+
 Fingerprint of the random seed: `715c08671304926db476c403b8feded9b3909aa6d90af5cde1857f36abbc8336`
 
 ## Before real posts are labelled
