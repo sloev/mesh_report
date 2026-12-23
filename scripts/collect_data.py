@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import datetime
 import io
 import json
 import time
@@ -41,6 +42,17 @@ def write(name: str, rows: list[list]) -> None:
     with (DATA / name).open("w", newline="", encoding="utf-8") as handle:
         csv.writer(handle, lineterminator="\n").writerows(rows)
     print(f"data/{name}: {len(rows) - 1} rows")
+    stamp(name)
+
+
+def stamp(name: str) -> None:
+    """Record when a file was fetched; the charts print this date."""
+    path = DATA / "fetched.csv"
+    with path.open(encoding="utf-8") as handle:
+        dates = {row["file"]: row["fetched"] for row in csv.DictReader(handle)}
+    dates[name] = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+    with path.open("w", newline="", encoding="utf-8") as handle:
+        csv.writer(handle, lineterminator="\n").writerows([["file", "fetched"], *sorted(dates.items())])
 
 
 def crates() -> list[list]:
