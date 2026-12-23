@@ -28,7 +28,7 @@
     :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
     [hidden] { display: none !important; }
 
-    main { max-width: 696px; margin: 0 auto; padding: 56px 24px 120px; overflow-wrap: break-word; }
+    main { max-width: 696px; margin: 0 auto; padding: 56px 24px 140px; overflow-wrap: break-word; }
     h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.25; }
     h1 { margin: 0 0 .6em; font-size: 2.1rem; }
     h2 { margin: 2.4em 0 .6em; font-size: 1.5rem; }
@@ -63,22 +63,35 @@
     img.del { outline: 3px solid #f0d5cf; outline-offset: 3px; opacity: .5; }
 
     .controls { position: fixed; inset: auto 0 0; border-top: 1px solid var(--line); background: var(--paper); color: var(--muted); font: 14px/1.2 var(--sans); }
-    .controls-inner { display: flex; align-items: center; gap: 20px; max-width: 696px; min-height: 50px; margin: auto; padding: 3px 24px; }
-    .stepper { display: flex; align-items: center; margin-left: -14px; white-space: nowrap; font-variant-numeric: tabular-nums; }
-    .stepper button { width: 42px; height: 44px; padding: 0; border: 0; background: none; color: var(--ink); font: 20px/1 var(--sans); cursor: pointer; }
-    .stepper button:disabled { opacity: .3; cursor: default; }
-    input { accent-color: #555552; }
-    input[type=range] { flex: 1; min-width: 40px; }
-    .toggle { display: flex; align-items: center; gap: 8px; min-height: 44px; color: var(--ink); white-space: nowrap; cursor: pointer; }
-    .toggle input { width: 16px; height: 16px; margin: 0; }
+    .controls-inner { max-width: 696px; margin: auto; padding: 4px 24px 6px; }
+    .row { display: flex; align-items: center; }
+    .row button { flex: none; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; }
+    .step { width: 40px; height: 40px; font: 22px/1 var(--sans); }
+    #previous { margin-left: -14px; }
+    #next { margin-right: -14px; }
+    .step:disabled { opacity: .3; cursor: default; }
+    /* One stone per revision; the row scrolls when there are many. */
+    .timeline { flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+    .stones { position: relative; display: flex; justify-content: space-between; min-width: min-content; margin: 0; padding: 0; list-style: none; }
+    .stones::before { content: ""; position: absolute; top: 50%; left: 16px; right: 16px; border-top: 1px solid #b9b9b3; }
+    .stones li { position: relative; margin: 0; }
+    .stone { display: grid; place-items: center; width: 32px; height: 40px; }
+    .stone::before { content: ""; width: 11px; height: 11px; border: 1.5px solid var(--muted); border-radius: 50%; background: var(--paper); }
+    .stone:hover::before { border-color: var(--ink); }
+    .stone[aria-current]::before { width: 15px; height: 15px; border-color: var(--ink); background: var(--ink); }
+    .stone:focus-visible { outline-offset: -4px; }
+    .details { flex-wrap: wrap; justify-content: space-between; column-gap: 12px; }
+    .details > * { white-space: nowrap; }
+    #commit { padding: 8px 0; }
+    .toggle { display: flex; align-items: center; gap: 7px; min-height: 36px; color: var(--ink); cursor: pointer; }
+    .toggle input { width: 16px; height: 16px; margin: 0; accent-color: #555552; }
     .toggle:has(:disabled) { opacity: .45; cursor: default; }
-    time, #commit { white-space: nowrap; }
     @media (max-width: 640px) {
       body { font-size: 17px; }
-      main { padding: 32px 20px 100px; }
+      main { padding: 32px 20px 130px; }
       h1 { font-size: 1.8rem; }
-      .controls-inner { gap: 12px; justify-content: space-between; padding: 3px 20px; }
-      input[type=range], #commit { display: none; }
+      .controls { font-size: 13px; }
+      .controls-inner { padding: 2px 20px 4px; }
     }
     @media print { .controls { display: none; } }
   </style>
@@ -88,24 +101,41 @@
 
   <footer class="controls" aria-label="Document revisions">
     <div class="controls-inner">
-      <div class="stepper">
-        <button id="previous" type="button" aria-label="Previous revision">‹</button>
-        <span id="position" aria-live="polite"></span>
-        <button id="next" type="button" aria-label="Next revision">›</button>
+      <div class="row">
+        <button class="step" id="previous" type="button" aria-label="Previous revision">‹</button>
+        <div class="timeline"><ol class="stones" id="stones"></ol></div>
+        <button class="step" id="next" type="button" aria-label="Next revision">›</button>
       </div>
-      <input id="timeline" type="range" min="0" value="0" step="1" aria-label="Choose revision">
-      <time id="date"></time>
-      <label class="toggle"><input id="changes" type="checkbox"> Show changes</label>
-      <a id="commit" href="__REPO_URL__/commits/main/README.md">Commit</a>
+      <div class="row details">
+        <a id="commit" href="__REPO_URL__/commits/main/README.md" title="View this commit on GitHub"></a>
+        <label class="toggle"><input id="changes" type="checkbox"> Show changes</label>
+      </div>
     </div>
   </footer>
 
   <script>
     const revisions = __HISTORY__;
     const $ = id => document.getElementById(id);
-    const article = $("document"), range = $("timeline"), changes = $("changes");
+    const article = $("document"), changes = $("changes");
     const last = revisions.length - 1;
     let current = last;
+
+    const when = item => item.date
+      ? new Intl.DateTimeFormat("en-GB", {day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit"})
+          .format(new Date(item.date)).replace(" at ", ", ")
+      : "Not yet committed";
+
+    const stones = revisions.map((item, index) => {
+      const entry = document.createElement("li"), stone = document.createElement("button");
+      stone.type = "button";
+      stone.className = "stone";
+      stone.title = when(item);
+      stone.setAttribute("aria-label", "Revision " + (index + 1) + " of " + revisions.length + ", " + when(item));
+      stone.addEventListener("click", () => go(index));
+      entry.append(stone);
+      $("stones").append(entry);
+      return stone;
+    });
 
     function render() {
       const item = revisions[current];
@@ -116,12 +146,14 @@
       const same = id && document.getElementById(id);
       if (same) scrollBy({top: same.getBoundingClientRect().top - top, behavior: "instant"});
 
-      const date = item.date ? new Date(item.date) : null;
-      $("date").textContent = date ? new Intl.DateTimeFormat("en-GB", {day: "numeric", month: "short", year: "numeric"}).format(date) : "";
-      $("position").textContent = (current + 1) + " / " + revisions.length;
+      $("commit").textContent = when(item);
       $("commit").href = item.url;
       changes.disabled = !item.changes;
-      range.value = current;
+      stones.forEach((stone, index) => {
+        if (index === current) stone.setAttribute("aria-current", "true"); else stone.removeAttribute("aria-current");
+      });
+      const track = $("stones").parentElement, stone = stones[current].parentElement;
+      track.scrollLeft = stone.offsetLeft - (track.clientWidth - stone.offsetWidth) / 2;
       $("previous").disabled = current === 0;
       $("next").disabled = current === last;
     }
@@ -132,8 +164,6 @@
       render();
     }
 
-    range.max = last;
-    range.addEventListener("input", () => go(Number(range.value)));
     $("previous").addEventListener("click", () => go(current - 1));
     $("next").addEventListener("click", () => go(current + 1));
     changes.addEventListener("change", render);
