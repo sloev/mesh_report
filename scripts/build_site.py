@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Build a self-contained, responsive README reader with an interactive Git timeline."""
+"""Build a quiet, read-only README viewer with document-only revision history."""
 from __future__ import annotations
 
+import difflib
 import html
 import json
 import subprocess
@@ -19,42 +20,97 @@ def git(*args: str) -> str:
     return subprocess.check_output(["git", *args], cwd=ROOT, text=True)
 
 
-def readme_history() -> list[dict[str, str]]:
-    # --follow keeps the timeline useful if README.md is renamed later.
-    raw = git("log", "--follow", "--reverse", "--format=%H%x1f%aI%x1f%an%x1f%s", "--", "README.md")
-    entries = []
+def render_markdown(source: str) -> str:
+    return markdown.markdown(
+        source,
+        extensions=["extra", "toc", "sane_lists", "smarty"],
+        output_format="html5",
+    )
+
+
+def render_diff(previous: str | None, current: str) -> tuple[str, int, int]:
+    if previous is None:
+        return (
+            '<p class="diff-empty">This is the first recorded version of the document.</p>',
+            0,
+            0,
+        )
+
+    lines = list(difflib.unified_diff(
+        previous.splitlines(),
+        current.splitlines(),
+        fromfile="Previous revision",
+        tofile="This revision",
+        n=3,
+        lineterm="",
+    ))
+    additions = sum(1 for line in lines if line.startswith("+") and not line.startswith("+++"))
+    deletions = sum(1 for line in lines if line.startswith("-") and not line.startswith("---"))
+    if not additions and not deletions:
+        return '<p class="diff-empty">No textual changes in this revision.</p>', 0, 0
+
+    rows = []
+    for line in lines:
+        if line.startswith(("---", "+++")):
+            continue
+        if line.startswith("@@"):
+            rows.append(f'<div class="diff-hunk">{html.escape(line)}</div>')
+        elif line.startswith("+"):
+            rows.append(f'<div class="diff-add"><span aria-hidden="true">+</span>{html.escape(line[1:])}</div>')
+        elif line.startswith("-"):
+            rows.append(f'<div class="diff-del"><span aria-hidden="true">−</span>{html.escape(line[1:])}</div>')
+        else:
+            rows.append(f'<div class="diff-context"><span aria-hidden="true"> </span>{html.escape(line[1:] if line.startswith(" ") else line)}</div>')
+    return '<div class="diff-lines">' + "".join(rows) + "</div>", additions, deletions
+
+
+def readme_history() -> list[dict[str, str | int]]:
+    # This path filter is deliberate: UI, CSS, workflow and build commits never
+    # become document revisions. Only commits that change README.md are shown.
+    raw = git(
+        "log", "--follow", "--reverse",
+        "--format=%H%x1f%cI%x1f%an%x1f%s",
+        "--", "README.md",
+    )
+    entries: list[dict[str, str | int]] = []
+    previous_source: str | None = None
+
     for line in raw.splitlines():
         if not line:
             continue
-        sha, authored_at, author, subject = line.split("\x1f", 3)
+        sha, committed_at, author, subject = line.split("\x1f", 3)
         try:
             source = git("show", f"{sha}:README.md")
         except subprocess.CalledProcessError:
             continue
-        rendered = markdown.markdown(
-            source,
-            extensions=["extra", "toc", "sane_lists", "smarty"],
-            output_format="html5",
-        )
+        diff_html, additions, deletions = render_diff(previous_source, source)
         entries.append({
             "sha": sha,
             "short_sha": sha[:7],
-            "date": authored_at,
+            "date": committed_at,
             "author": author,
             "subject": subject,
-            "html": rendered,
+            "html": render_markdown(source),
+            "diff_html": diff_html,
+            "additions": additions,
+            "deletions": deletions,
             "url": f"{REPO_URL}/commit/{sha}",
         })
+        previous_source = source
+
     if not entries:
         source = README.read_text(encoding="utf-8")
-        rendered = markdown.markdown(source, extensions=["extra", "toc", "sane_lists"])
+        diff_html, additions, deletions = render_diff(None, source)
         entries.append({
             "sha": "working-tree",
             "short_sha": "working",
             "date": "",
             "author": "Working tree",
             "subject": "Current README",
-            "html": rendered,
+            "html": render_markdown(source),
+            "diff_html": diff_html,
+            "additions": additions,
+            "deletions": deletions,
             "url": f"{REPO_URL}/blob/main/README.md",
         })
     return entries
@@ -77,117 +133,219 @@ PAGE = r"""<!doctype html>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101713">
-  <meta name="description" content="A long-form investigation into Reticulum, its architecture, ecosystem and community.">
-  <title>A Protocol Built to Survive Everything Except Its Own Community</title>
+  <meta name="theme-color" content="#F7F5EF">
+  <meta name="description" content="A read-only document with a navigable history of its revisions.">
+  <title>Document history · Mesh Report</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;450;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
   <style>
-    :root{color-scheme:dark;--bg:#101713;--panel:#17211b;--panel2:#1d2a22;--ink:#e8eee8;--muted:#9eada1;--line:#304237;--accent:#b9ef83;--accent2:#7cc9a2;--measure:760px}
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{margin:0;background:radial-gradient(ellipse at 50% -18%,#284032 0,transparent 48%),var(--bg);color:var(--ink);font:16px/1.72 ui-serif,Georgia,Cambria,"Times New Roman",serif}
-    a{color:var(--accent2);text-decoration-thickness:1px;text-underline-offset:3px}
-    a:hover{color:var(--accent)}
-    .topbar{max-width:1160px;margin:auto;padding:22px 28px;display:flex;justify-content:space-between;align-items:center;gap:16px;font:600 12px/1.2 ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-    .brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none}
-    .mark{width:25px;height:25px;border:1px solid var(--accent);border-radius:50%;display:grid;place-items:center;color:var(--accent);font-size:13px}
-    .topbar a:last-child{letter-spacing:.04em;text-transform:none}
-    .hero{max-width:900px;margin:66px auto 42px;padding:0 28px;text-align:center}
-    .eyebrow{font:700 11px/1.4 ui-sans-serif,system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:22px}
-    h1{font-size:clamp(2.5rem,7vw,5.25rem);line-height:1.02;letter-spacing:-.055em;font-weight:600;max-width:880px;margin:0 auto 22px}
-    .dek{font-size:clamp(1.05rem,2.1vw,1.35rem);line-height:1.5;color:#bdc9bf;max-width:690px;margin:0 auto}
-    .rule{height:1px;max-width:1160px;margin:0 auto;background:linear-gradient(90deg,transparent,var(--line),transparent)}
-    .timeline-wrap{position:sticky;top:0;z-index:5;background:rgba(16,23,19,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
-    .timeline{max-width:900px;margin:auto;padding:15px 28px 13px;font:13px/1.4 ui-sans-serif,system-ui,sans-serif}
-    .timeline-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:8px}
-    .timeline-label{font-weight:700;letter-spacing:.02em}
-    .revision{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
-    .controls{display:grid;grid-template-columns:40px 1fr 40px;gap:12px;align-items:center}
-    button{font:inherit}
-    .step{height:36px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);cursor:pointer;font-size:18px}
-    .step:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
-    .step:disabled{opacity:.35;cursor:not-allowed}
-    input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
-    .range-labels{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin:3px 52px 0}
-    .meta{max-width:900px;margin:0 auto;padding:10px 28px 13px;display:flex;gap:9px 18px;flex-wrap:wrap;color:var(--muted);font:12px/1.4 ui-sans-serif,system-ui,sans-serif}
-    .meta strong{color:var(--ink);font-weight:600}
-    .meta a{color:var(--accent2)}
-    main{max-width:var(--measure);padding:56px 28px 100px;margin:auto}
-    article{overflow-wrap:anywhere}
-    article h1{font-size:2.6rem;line-height:1.12;text-align:left;letter-spacing:-.04em;margin:0 0 1.5rem}
-    article h2{font:650 clamp(1.55rem,3.8vw,2rem)/1.2 ui-sans-serif,system-ui,sans-serif;letter-spacing:-.035em;margin:3.1em 0 .8em;color:#f0f5ef}
-    article h3{font:650 1.2rem/1.35 ui-sans-serif,system-ui,sans-serif;margin:2.2em 0 .55em;color:var(--accent)}
-    article p,article li{color:#d2dbd3}
-    article p{margin:1.1em 0}
-    article li{padding-left:.25em;margin:.55em 0}
-    article ul{padding-left:1.35em}
-    article blockquote{margin:2em 0;padding:.3em 1.4em;border-left:2px solid var(--accent2);color:var(--muted)}
-    article blockquote p{color:var(--muted)}
-    article code{font: .88em ui-monospace,SFMono-Regular,Consolas,monospace;background:#202d24;padding:.15em .35em;border-radius:4px}
-    article pre{overflow:auto;padding:18px;background:#0b100d;border:1px solid var(--line);border-radius:12px}
-    article pre code{padding:0;background:none}
-    article hr{border:0;border-top:1px solid var(--line);margin:3em 0}
-    article strong{color:#f1f5f0}
-    article em{color:#c5d9c8}
-    .footer{max-width:var(--measure);padding:0 28px 55px;margin:auto;color:var(--muted);font:12px/1.6 ui-sans-serif,system-ui,sans-serif}
-    .footer a{color:var(--muted)}
-    @media(max-width:600px){.topbar{padding:17px 19px}.hero{margin:46px auto 32px;padding:0 21px}.timeline{padding:12px 16px 10px}.meta{padding:9px 17px 11px;gap:6px 12px}main{padding:38px 21px 70px}.controls{grid-template-columns:34px 1fr 34px;gap:8px}.step{height:34px}.range-labels{margin-left:42px;margin-right:42px}.hero h1{font-size:clamp(2.55rem,13vw,4rem)}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+    :root {
+      color-scheme: light;
+      --paper: #F7F5EF;
+      --ink: #292A25;
+      --muted: #77766F;
+      --line: #E2E0D8;
+      --control: #3D4039;
+      --added: #e8f1e5;
+      --added-ink: #315b36;
+      --removed: #f5e8e4;
+      --removed-ink: #8a4037;
+      --measure: 70ch;
+      --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+      --sans: "IBM Plex Sans", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 18px/1.76 var(--serif);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    a { color: inherit; text-decoration-color: #aaa79d; text-underline-offset: 3px; }
+    a:hover { text-decoration-color: currentColor; }
+    main { width: min(100%, calc(var(--measure) + 56px)); margin: 0 auto; padding: 48px 28px 112px; }
+    article { overflow-wrap: anywhere; }
+    article > h1:first-child {
+      margin: 0 0 1.15rem;
+      max-width: 24ch;
+      font: 600 clamp(2rem, 5vw, 2.55rem)/1.16 var(--serif);
+      letter-spacing: -.025em;
+    }
+    article h2 {
+      margin: 2.65em 0 .65em;
+      font: 600 1.55rem/1.25 var(--serif);
+      letter-spacing: -.012em;
+    }
+    article h3 {
+      margin: 2em 0 .55em;
+      font: 600 1.22rem/1.35 var(--serif);
+    }
+    article p { margin: 1.12em 0; }
+    article li { margin: .45em 0; padding-left: .2em; }
+    article ul, article ol { padding-left: 1.35em; }
+    article strong { font-weight: 700; }
+    article em { color: #55564f; }
+    article blockquote { margin: 1.8em 0; padding: .2em 1.2em; border-left: 2px solid #b9b5a9; color: var(--muted); }
+    article blockquote p { color: inherit; }
+    article code { font: .84em ui-monospace, SFMono-Regular, Consolas, monospace; background: #eeece5; padding: .12em .3em; border-radius: 3px; }
+    article pre { overflow: auto; padding: 16px; background: #eeece5; border: 1px solid var(--line); }
+    article pre code { padding: 0; background: none; }
+    article hr { border: 0; border-top: 1px solid var(--line); margin: 2.8em 0; }
+    .revision-info {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 7px 14px;
+      margin: 0 0 22px; color: var(--muted); font: 13px/1.45 var(--sans);
+    }
+    .revision-info strong { color: var(--control); font-weight: 500; }
+    .diff-toggle {
+      margin-left: auto; padding: 3px 0; border: 0; border-bottom: 1px solid var(--line);
+      background: transparent; color: var(--control); cursor: pointer; font: 500 12px var(--sans);
+    }
+    .diff-panel { margin: 0 0 30px; border: 1px solid var(--line); background: rgba(255,255,255,.32); }
+    .diff-heading { display: flex; justify-content: space-between; gap: 12px; padding: 10px 13px; border-bottom: 1px solid var(--line); color: var(--muted); font: 500 12px var(--sans); }
+    .diff-counts { white-space: nowrap; }
+    .diff-counts .plus { color: var(--added-ink); }
+    .diff-counts .minus { color: var(--removed-ink); }
+    .diff-lines { overflow-x: auto; padding: 7px 0; font: 12px/1.65 ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .diff-lines > div { display: flex; min-width: max-content; padding: 0 12px; white-space: pre; }
+    .diff-lines span { display: inline-block; width: 18px; flex: 0 0 18px; color: #8b8981; }
+    .diff-add { background: var(--added); color: var(--added-ink); }
+    .diff-del { background: var(--removed); color: var(--removed-ink); }
+    .diff-hunk { margin: 5px 0; color: #77766f; background: #efede6; }
+    .diff-empty { margin: 0; padding: 12px 13px; color: var(--muted); font: 13px/1.5 var(--sans); }
+    .revision-bar {
+      position: fixed; z-index: 10; inset: auto 0 0;
+      min-height: 54px; border-top: 1px solid var(--line);
+      background: rgba(247,245,239,.97); backdrop-filter: blur(10px);
+      font: 12px/1.2 var(--sans); color: var(--control);
+    }
+    .revision-inner {
+      width: min(100%, 980px); min-height: 54px; margin: auto; padding: 7px 18px;
+      display: grid; grid-template-columns: auto minmax(90px,1fr) auto; align-items: center; gap: 17px;
+    }
+    .stepper { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+    .step {
+      width: 27px; height: 29px; padding: 0; border: 1px solid transparent;
+      background: transparent; color: var(--control); cursor: pointer; font: 18px/1 var(--sans);
+    }
+    .step:hover:not(:disabled) { border-color: var(--line); }
+    .step:disabled { opacity: .3; cursor: default; }
+    .position { min-width: 36px; text-align: center; font-variant-numeric: tabular-nums; }
+    input[type=range] { width: 100%; height: 2px; margin: 0; accent-color: #45483f; cursor: pointer; }
+    .bar-meta { display: flex; align-items: center; gap: 12px; white-space: nowrap; color: var(--muted); }
+    .bar-meta a { color: var(--control); text-decoration: none; border-bottom: 1px solid var(--line); }
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 2px solid #77766f; outline-offset: 3px; }
+    @media (max-width: 600px) {
+      body { font-size: 17px; }
+      main { padding: 35px 21px 100px; }
+      article > h1:first-child { font-size: clamp(1.85rem, 8vw, 2.25rem); }
+      .revision-inner { grid-template-columns: auto minmax(55px,1fr) auto; gap: 8px; padding: 6px 10px; }
+      .bar-meta { gap: 7px; font-size: 11px; }
+      .bar-meta .commit-label { display: none; }
+      .revision-info { gap: 6px 10px; }
+      .diff-toggle { margin-left: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="__REPO_URL__"><span class="mark">M</span><span>Mesh Report / Field Notes</span></a>
-    <a href="__REPO_URL__/commits/main/README.md">Source &amp; history ↗</a>
-  </header>
-  <section class="hero">
-    <div class="eyebrow">Network culture · Protocols · Governance</div>
-    <h1>A Protocol Built to Survive Everything Except Its Own Community</h1>
-    <p class="dek">Inside Reticulum: the cryptography-first networking stack that can run without the internet—and the very human fight over who gets to steer it.</p>
-  </section>
-  <div class="rule"></div>
-  <section class="timeline-wrap" aria-label="Document history">
-    <div class="timeline">
-      <div class="timeline-head"><span class="timeline-label">Read through time</span><span class="revision" id="revision">Revision 1 of 1</span></div>
-      <div class="controls">
+  <main>
+    <div class="revision-info" aria-live="polite">
+      <span id="revision-date"></span>
+      <span>·</span>
+      <strong id="revision-subject"></strong>
+      <button class="diff-toggle" id="diff-toggle" type="button" aria-pressed="true">Hide changes</button>
+    </div>
+    <section class="diff-panel" id="diff-panel" aria-label="Changes in this revision">
+      <div class="diff-heading">
+        <span>Changes in this revision</span>
+        <span class="diff-counts" id="diff-counts"></span>
+      </div>
+      <div id="diff-content"></div>
+    </section>
+    <article id="document"></article>
+  </main>
+
+  <footer class="revision-bar" aria-label="Document revision navigation">
+    <div class="revision-inner">
+      <div class="stepper">
         <button class="step" id="previous" type="button" aria-label="Previous revision">‹</button>
-        <input id="time" type="range" min="0" max="0" value="0" step="1" aria-label="README revision timeline">
+        <span class="position" id="position">1 / 1</span>
         <button class="step" id="next" type="button" aria-label="Next revision">›</button>
       </div>
-      <div class="range-labels"><span>First version</span><span>Latest version</span></div>
+      <input id="timeline" type="range" min="0" max="0" value="0" step="1" aria-label="Choose document revision">
+      <div class="bar-meta">
+        <time id="bar-date"></time>
+        <a id="commit" href="__REPO_URL__/commits/main/README.md" target="_blank" rel="noopener"><span class="commit-label">commit </span>↗</a>
+      </div>
     </div>
-    <div class="meta" aria-live="polite">
-      <span id="date"></span><span>By <strong id="author"></strong></span><span id="subject"></span><a id="commit" href="__REPO_URL__/commits/main/README.md" target="_blank" rel="noopener">View commit ↗</a>
-    </div>
-  </section>
-  <main><article id="document" aria-live="polite"></article></main>
-  <footer class="footer">The timeline follows commits that changed <code>README.md</code>. Use the slider, arrow keys, or step buttons to move between saved versions. <a href="__REPO_URL__/commits/main/README.md">Browse the full Git history on GitHub ↗</a></footer>
+  </footer>
+
   <script>
     const history = __HISTORY__;
-    const range = document.getElementById('time');
-    const article = document.getElementById('document');
-    const previous = document.getElementById('previous');
-    const next = document.getElementById('next');
+    const range = document.getElementById("timeline");
+    const article = document.getElementById("document");
+    const previous = document.getElementById("previous");
+    const next = document.getElementById("next");
+    const diffPanel = document.getElementById("diff-panel");
+    const diffToggle = document.getElementById("diff-toggle");
+    const diffContent = document.getElementById("diff-content");
+    const preferenceKey = "mesh-report.show-diff.v1";
+
+    let showDiff = true;
+    try {
+      const saved = localStorage.getItem(preferenceKey);
+      if (saved !== null) showDiff = saved === "true";
+    } catch (_) {}
+
+    function setDiffPreference(value) {
+      showDiff = value;
+      diffPanel.hidden = !showDiff;
+      diffToggle.textContent = showDiff ? "Hide changes" : "Show changes";
+      diffToggle.setAttribute("aria-pressed", String(showDiff));
+      try { localStorage.setItem(preferenceKey, String(showDiff)); } catch (_) {}
+    }
+
     function show(index) {
       const item = history[index];
       range.value = index;
       article.innerHTML = item.html;
-      document.getElementById('revision').textContent = 'Revision ' + (index + 1) + ' of ' + history.length;
-      document.getElementById('date').textContent = item.date ? new Date(item.date).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'}) : 'Uncommitted';
-      document.getElementById('author').textContent = item.author;
-      document.getElementById('subject').textContent = '“' + item.subject + '”';
-      document.getElementById('commit').href = item.url;
+      document.getElementById("position").textContent = (index + 1) + " / " + history.length;
+      document.getElementById("revision-subject").textContent = item.subject;
+      const date = item.date ? new Date(item.date) : null;
+      const formatted = date && !Number.isNaN(date.valueOf())
+        ? new Intl.DateTimeFormat(undefined, {dateStyle:"medium", timeStyle:"short"}).format(date)
+        : "Undated revision";
+      document.getElementById("revision-date").textContent = formatted;
+      document.getElementById("bar-date").textContent = date && !Number.isNaN(date.valueOf())
+        ? new Intl.DateTimeFormat(undefined, {day:"numeric", month:"short", year:"numeric"}).format(date)
+        : "—";
+      document.getElementById("commit").href = item.url;
+      diffContent.innerHTML = item.diff_html;
+      const counts = document.getElementById("diff-counts");
+      counts.innerHTML = item.additions || item.deletions
+        ? '<span class="plus">+' + item.additions + '</span> <span class="minus">−' + item.deletions + '</span>'
+        : "";
       previous.disabled = index === 0;
       next.disabled = index === history.length - 1;
     }
+
     range.max = Math.max(0, history.length - 1);
-    range.addEventListener('input', () => show(Number(range.value)));
-    previous.addEventListener('click', () => show(Math.max(0, Number(range.value) - 1)));
-    next.addEventListener('click', () => show(Math.min(history.length - 1, Number(range.value) + 1)));
-    document.addEventListener('keydown', event => {
-      if (event.target === range || ['INPUT','TEXTAREA','SELECT'].includes(event.target.tagName)) return;
-      if (event.key === 'ArrowLeft') { event.preventDefault(); previous.click(); }
-      if (event.key === 'ArrowRight') { event.preventDefault(); next.click(); }
+    range.addEventListener("input", () => show(Number(range.value)));
+    previous.addEventListener("click", () => show(Math.max(0, Number(range.value) - 1)));
+    next.addEventListener("click", () => show(Math.min(history.length - 1, Number(range.value) + 1)));
+    diffToggle.addEventListener("click", () => setDiffPreference(!showDiff));
+    document.addEventListener("keydown", event => {
+      if (event.target === range || ["INPUT","TEXTAREA","SELECT","BUTTON","A"].includes(event.target.tagName)) return;
+      if (event.key === "ArrowLeft") { event.preventDefault(); previous.click(); }
+      if (event.key === "ArrowRight") { event.preventDefault(); next.click(); }
     });
+
+    setDiffPreference(showDiff);
     show(history.length - 1);
   </script>
 </body>
