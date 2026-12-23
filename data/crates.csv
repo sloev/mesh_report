@@ -1,0 +1,46 @@
+family,crate,version,downloads_all_time,downloads_90_days,created,updated
+LXMF-rs (FreeTAKTeam),reticulum-rs-core,0.19.0,6820,3598,2026-04-01,2026-12-21
+Reticulum-rs (Beechat),reticulum,0.1.0,5072,2937,2024-05-04,2025-10-14
+LXMF-rs (FreeTAKTeam),lxmf-wire,0.19.0,4816,2913,2026-04-01,2026-12-21
+rns-rs / lxmf-rs (lelloman),rns-core,0.11.0,4391,2356,2026-02-11,2026-11-30
+rns-rs / lxmf-rs (lelloman),rns-crypto,0.4.1,4174,2132,2026-02-11,2026-11-30
+rns-rs / lxmf-rs (lelloman),rns-net,0.16.0,3514,1547,2026-02-11,2026-11-30
+LXMF-rs (FreeTAKTeam),reticulum-rs-transport,0.19.0,3139,1254,2026-04-01,2026-12-21
+LXMF-rs (FreeTAKTeam),reticulum-rs-rpc,0.19.0,2690,798,2026-04-01,2026-12-21
+LXMF-rs (FreeTAKTeam),lxmf-reference,0.19.0,2520,931,2026-06-22,2026-12-21
+LXMF-rs (FreeTAKTeam),lxmf-sdk,0.19.0,2217,573,2026-04-01,2026-12-21
+LXMF-rs (FreeTAKTeam),reticulum-rs,0.19.0,1959,666,2026-02-11,2026-12-21
+LXMF-rs (FreeTAKTeam),lxmf,0.19.0,1642,631,2026-02-11,2026-12-21
+rns-rs / lxmf-rs (lelloman),rns-hooks,0.4.1,957,293,2026-02-21,2026-11-30
+LXMF-rs (FreeTAKTeam),rns-embedded-core,0.19.0,883,366,2026-06-22,2026-12-21
+rns-rs / lxmf-rs (lelloman),rns-cli,0.12.0,728,314,2026-02-11,2026-11-30
+LXMF-rs (FreeTAKTeam),rns-embedded-runtime,0.19.0,728,280,2026-06-22,2026-12-21
+rns-rs / lxmf-rs (lelloman),rns-ctl,0.12.0,678,241,2026-02-11,2026-11-30
+Prns,prns-core,0.3.7,552,300,2026-08-08,2026-08-24
+rns-rs / lxmf-rs (lelloman),lxmf-core,0.3.1,542,182,2026-02-13,2026-11-13
+LXMF-rs (FreeTAKTeam),lxmf-propagation,0.19.0,460,460,2026-10-26,2026-12-21
+Prns,prns-macros,0.3.7,436,320,2026-08-24,2026-08-24
+LXMF-rs (FreeTAKTeam),lxmf-embedded-mini,0.19.0,414,110,2026-06-22,2026-12-21
+LXMF-rs (FreeTAKTeam),reticulumd,0.19.0,413,120,2026-06-22,2026-12-21
+LXMF-rs (FreeTAKTeam),lxmf-cli,0.19.0,408,116,2026-06-22,2026-12-21
+Prns,prns-runtime,0.3.7,407,214,2026-08-08,2026-08-24
+LXMF-rs (FreeTAKTeam),rns-tools,0.19.0,387,104,2026-06-22,2026-12-21
+LXMF-rs (FreeTAKTeam),rns-embedded-mininode,0.19.0,384,106,2026-06-22,2026-12-21
+LXMF-rs (FreeTAKTeam),rns-embedded-ffi,0.19.0,372,103,2026-06-22,2026-12-21
+LXMF-rs (FreeTAKTeam),lxmf-runtime,0.19.0,366,118,2026-07-10,2026-12-21
+LXMF-rs (FreeTAKTeam),reticulum-rs-zeromq,0.19.0,351,351,2026-10-11,2026-12-21
+rns-rs / lxmf-rs (lelloman),lxmf-rs,0.3.1,347,114,2026-02-13,2026-11-13
+LXMF-rs (FreeTAKTeam),r3akt-event-broker,0.19.0,311,311,2026-11-07,2026-12-21
+rns-rs / lxmf-rs (lelloman),rns-server,0.8.1,298,138,2026-04-10,2026-11-30
+Prns,prns-runtime-tokio,0.3.7,243,119,2026-08-08,2026-08-24
+Prns,prns-runtime-embassy,0.3.7,238,119,2026-08-08,2026-08-24
+Prns,prns-config,0.3.7,214,99,2026-08-08,2026-08-24
+Prns,prns-ffi,0.3.7,211,100,2026-08-08,2026-08-24
+rns-rs / lxmf-rs (lelloman),rns-git,0.5.0,204,96,2026-05-01,2026-11-30
+Prns,prns-interfaces-tokio,0.3.7,185,82,2026-08-08,2026-08-24
+Prns,prns-interfaces-embassy,0.3.7,181,83,2026-08-08,2026-08-24
+Prns,personal-rns,0.3.7,145,58,2026-05-20,2026-08-24
+rns-rs / lxmf-rs (lelloman),lxmd,0.3.1,96,47,2026-02-13,2026-11-13
+LXMF-rs (FreeTAKTeam),reticulum-rs-bluetooth,0.19.0,75,75,2026-10-26,2026-12-21
+rns-rs / lxmf-rs (lelloman),lxmf-server,0.3.1,37,37,2026-11-09,2026-11-13
+Prns,hopspot,0.3.7,16,1,2026-08-24,2026-08-24

@@ -5,7 +5,9 @@ on:
     branches: [main]
     paths:
       - "README.md"
+      - "assets/**"
       - "scripts/build_site.py"
+      - "scripts/site_template.html"
       - ".github/workflows/docs.yml"
   workflow_dispatch:
 
