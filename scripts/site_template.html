@@ -118,7 +118,7 @@
       </div>
       <div class="row details">
         <a id="commit" href="__REPO_URL__/commits/main/README.md" title="View this commit on GitHub"></a>
-        <label class="toggle"><input id="changes" type="checkbox"> Show changes</label>
+        <label class="toggle"><input id="changes" type="checkbox" checked> Show changes</label>
       </div>
     </div>
   </footer>
@@ -210,7 +210,6 @@
       const box = blocks[index].getBoundingClientRect();
       place = {
         revision: current === last ? "latest" : revisions[current].sha,
-        changes: changes.checked,
         heading: blocks[start].id,
         block: index - start,
         within: scrollY > 0 && box.height ? -box.top / box.height : 0,
@@ -238,7 +237,10 @@
       const index = revisions.findIndex(item => item.sha === place.revision);
       if (index >= 0) current = index;
     }
-    changes.checked = Boolean(place?.changes);
+    // Changes are shown until the reader turns them off, and that choice is kept.
+    const changesKey = "mesh-report.changes";
+    changes.checked = true;
+    try { changes.checked = localStorage.getItem(changesKey) !== "off"; } catch (_) {}
     render();
     const arrive = () => { if (target) { if (!settled) document.getElementById(target)?.scrollIntoView(); } else restorePlace(); };
     arrive();
@@ -250,7 +252,10 @@
     Promise.all([loaded, document.fonts.ready]).then(() => { arrive(); settle(); });
 
     addEventListener("scroll", () => { clearTimeout(timer); timer = setTimeout(savePlace, 200); }, {passive: true});
-    changes.addEventListener("change", savePlace);
+    changes.addEventListener("change", () => {
+      try { localStorage.setItem(changesKey, changes.checked ? "on" : "off"); } catch (_) {}
+      savePlace();
+    });
     addEventListener("pagehide", savePlace);
     document.addEventListener("visibilitychange", () => { if (document.hidden) savePlace(); });
   </script>
