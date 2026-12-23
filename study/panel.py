@@ -1,9 +1,9 @@
 """Label posts with one open model on this machine.
 
 pip install llama-cpp-python
-python panel.py MODEL.gguf POSTS.csv OUT.csv     (POSTS.csv needs the columns id and text)
+python panel.py MODEL.gguf POSTS.csv OUT.csv [RUNS]     (POSTS.csv needs the columns id and text)
 
-Every post is labelled twice, with the rules and the posts in a different order.
+Every post is labelled twice unless RUNS is 1, with the rules and the posts in a different order.
 """
 import csv
 import json
@@ -16,6 +16,7 @@ from llama_cpp import Llama, LlamaGrammar
 
 HERE = Path(__file__).parent
 model, source, target = sys.argv[1:4]
+RUNS = int(sys.argv[4]) if len(sys.argv) > 4 else 2
 LABELS = ["A1", "S1", "D1", "H1", "K1", "N0"]
 GRAMMAR = LlamaGrammar.from_string(r'''
 root ::= "{\"labels\": [" label (", " label)? "], \"words\": \"" char* "\"}"
@@ -44,7 +45,7 @@ with open(target, "a", newline="", encoding="utf-8") as handle:
     if not done:
         out.writerow(["id", "run", "labels", "words"])
     start = time.time()
-    for run in (1, 2):
+    for run in range(1, RUNS + 1):
         order = posts[:]
         random.Random(run).shuffle(order)
         for number, text in order:
