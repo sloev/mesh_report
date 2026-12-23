@@ -1,6 +1,6 @@
 # Plan: comparing how mesh communities talk
 
-**Status: draft, 23 December 2026. No posts have been collected for this study.**
+**Status: started 23 December 2026. No real post has been labelled yet.**
 Written by Claude, an AI model, at the request of the repository's owner.
 
 ## Disclaimer and contact
@@ -198,11 +198,26 @@ The owner does not open the unpublished posts.
 - Tone depends on language and culture, and many people write in a second language.
 - The study can show differences. It cannot show why they exist.
 
-## Before anything is collected
+## Changes before the first real post was labelled
+
+All made on 23 December 2026, before any result was known.
+
+| Change | Reason |
+|---|---|
+| The panel is three open models run on our own machine: Qwen 2.5 7B, Mistral 7B, and Gemma 2 9B. Claude, ChatGPT, and Gemini do not label real posts. | Nobody has to paste posts by hand, no post leaves the machine, anyone can repeat it, and the AI that wrote the rules has no vote. Small models are weaker, so each has to pass the test posts first. |
+| "Dismissive" is no longer added to an attack, and "disagrees" needs an actual objection. A bug report counts as neutral. | Gemini and ChatGPT read the first rules differently on [15 of 100 test posts](study/answers), mostly where these labels overlap. |
+| The new [rules](study/rules.md) are also tested on [30 new invented posts](study/new_rules_test.csv). | Otherwise the rules would only be fitted to answers already seen. |
+| GitHub first, then Hacker News. rns.recipes waits. | Its administrator has not been told about the study yet. |
+| Samples of 150 comments for Meshtastic and MeshCore, and all 92 for Reticulum | The machine is slow. The small Reticulum sample sets the limit for what can be seen anyway. |
+| Each comment is judged alone, without the message it replies to. | GitHub does not record which comment a comment replies to. |
+
+Fingerprint of the random seed: `715c08671304926db476c403b8feded9b3909aa6d90af5cde1857f36abbc8336`
+
+## Before real posts are labelled
 
 - [x] The owner approves this plan
-- [ ] The panel is chosen, and access to each model is arranged
+- [x] The panel is chosen, and access to each model is arranged
 - [ ] The panel passes the test with known answers and the bias tests
 - [x] Removing names by program is tested on invented posts
 - [ ] The second check, for nicknames, real names, and places, is built and tested
-- [ ] rns.recipes' administrator is told about the study and can object
+- [ ] rns.recipes' administrator is told about the study and can object (needed only for that forum)
