@@ -2,7 +2,6 @@
 """Build the report site: the README as a readable page, with its revision history."""
 from __future__ import annotations
 
-import difflib
 import html
 import json
 import re
@@ -11,6 +10,8 @@ import subprocess
 from pathlib import Path
 
 import markdown
+
+from inline_diff import diff_html
 
 ROOT = Path(__file__).resolve().parents[1]
 README = ROOT / "README.md"
@@ -47,43 +48,7 @@ def summary(rendered: str) -> tuple[str, str]:
             plain_text(standfirst[1]) if standfirst else "A report on the Reticulum ecosystem.")
 
 
-def render_diff(previous: str | None, current: str) -> tuple[str, int, int]:
-    if previous is None:
-        return (
-            '<p class="diff-empty">This is the first recorded version of the document.</p>',
-            0,
-            0,
-        )
-
-    lines = list(difflib.unified_diff(
-        previous.splitlines(),
-        current.splitlines(),
-        fromfile="Previous revision",
-        tofile="This revision",
-        n=3,
-        lineterm="",
-    ))
-    additions = sum(1 for line in lines if line.startswith("+") and not line.startswith("+++"))
-    deletions = sum(1 for line in lines if line.startswith("-") and not line.startswith("---"))
-    if not additions and not deletions:
-        return '<p class="diff-empty">No textual changes in this revision.</p>', 0, 0
-
-    rows = []
-    for line in lines:
-        if line.startswith(("---", "+++")):
-            continue
-        if line.startswith("@@"):
-            rows.append(f'<div class="diff-hunk">{html.escape(line)}</div>')
-        elif line.startswith("+"):
-            rows.append(f'<div class="diff-add"><span aria-hidden="true">+</span>{html.escape(line[1:])}</div>')
-        elif line.startswith("-"):
-            rows.append(f'<div class="diff-del"><span aria-hidden="true">−</span>{html.escape(line[1:])}</div>')
-        else:
-            rows.append(f'<div class="diff-context"><span aria-hidden="true"> </span>{html.escape(line[1:] if line.startswith(" ") else line)}</div>')
-    return '<div class="diff-lines">' + "".join(rows) + "</div>", additions, deletions
-
-
-def readme_history() -> list[dict[str, str | int]]:
+def readme_history() -> list[dict[str, str]]:
     # This path filter is deliberate: UI, CSS, workflow and build commits never
     # become document revisions. Only commits that change README.md are shown.
     raw = git(
@@ -91,8 +56,8 @@ def readme_history() -> list[dict[str, str | int]]:
         "--format=%H%x1f%cI%x1f%an%x1f%s",
         "--", "README.md",
     )
-    entries: list[dict[str, str | int]] = []
-    previous_source: str | None = None
+    entries: list[dict[str, str]] = []
+    previous: str | None = None
 
     for line in raw.splitlines():
         if not line:
@@ -102,24 +67,21 @@ def readme_history() -> list[dict[str, str | int]]:
             source = git("show", f"{sha}:README.md")
         except subprocess.CalledProcessError:
             continue
-        diff_html, additions, deletions = render_diff(previous_source, source)
+        rendered = render_markdown(source)
         entries.append({
             "sha": sha,
             "short_sha": sha[:7],
             "date": committed_at,
             "author": author,
             "subject": subject,
-            "html": render_markdown(source),
-            "diff_html": diff_html,
-            "additions": additions,
-            "deletions": deletions,
+            "html": rendered,
+            "changes": diff_html(previous, rendered) if previous else "",
             "url": f"{REPO_URL}/commit/{sha}",
         })
-        previous_source = source
+        previous = rendered
 
     if not entries:
         source = README.read_text(encoding="utf-8")
-        diff_html, additions, deletions = render_diff(None, source)
         entries.append({
             "sha": "working-tree",
             "short_sha": "working",
@@ -127,9 +89,7 @@ def readme_history() -> list[dict[str, str | int]]:
             "author": "Working tree",
             "subject": "Current README",
             "html": render_markdown(source),
-            "diff_html": diff_html,
-            "additions": additions,
-            "deletions": deletions,
+            "changes": "",
             "url": f"{REPO_URL}/blob/main/README.md",
         })
     return entries

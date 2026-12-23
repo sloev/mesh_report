@@ -6,8 +6,7 @@ on:
     paths:
       - "README.md"
       - "assets/**"
-      - "scripts/build_site.py"
-      - "scripts/site_template.html"
+      - "scripts/**"
       - ".github/workflows/docs.yml"
   workflow_dispatch:
 
