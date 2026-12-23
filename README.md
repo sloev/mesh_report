@@ -2,6 +2,8 @@
 
 *Inside Reticulum: the cryptography-first networking stack that can run without the internet—and the very human fight over who gets to steer it*
 
+This report is researched and written with the help of large language models (LLMs). Its sources are listed at the end, every edit is visible, and [corrections are welcome](https://github.com/sloev/mesh_report/issues).
+
 Reticulum is built on a disarmingly simple premise: what if a network didn’t need anyone’s permission to exist?
 
 No IP addresses handed out by regional registries. No central servers. No mandatory internet backbone, and no kill switch. Every identity on a Reticulum network is a cryptographic keypair; ordinary packets carry no source address; and the protocol itself is indifferent to what carries it. LoRa radio, packet radio, serial lines, WiFi, Ethernet, TCP tunnels, and I2P can all be stitched together into a single encrypted mesh. As its documentation puts it: “Reticulum is not one network. It is a tool for building thousands of networks.”
