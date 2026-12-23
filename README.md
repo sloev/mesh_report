@@ -335,7 +335,7 @@ Some things would help: shared test vectors, public identifiers for security fla
 [^sausage]: Mark Qvist, [Spam & Sausage Attack](https://rns.recipes/forum/general/spam-sausage-attack), 11 November 2026. Read 23 December 2026.
 [^forum]: [rns.recipes forum](https://rns.recipes/forum), board counters and thread listings. Fetched 23 December 2026.
 [^tsunami]: Mark Qvist, [Spam Tsunamis & Filtering Improvements](https://rns.recipes/forum/general/spam-tsunamis-filtering-improvements), 15 November 2026. Read 23 December 2026.
-[^mees]: Mees electronics, [It is time to say goodbye](https://rns.recipes/forum/off-topic/it-is-time-to-say-goodbye), 23 December 2026. Read 23 December 2026. [Screenshot of the post](assets/mees-electronics-goodbye-2026-12-23.png), in case the thread is removed.
+[^mees]: Mees electronics, [It is time to say goodbye](https://rns.recipes/forum/off-topic/it-is-time-to-say-goodbye), 23 December 2026. Read 23 December 2026. [Screenshot of the post](assets/mees-electronics-goodbye-2026-12-23.png). The thread was no longer available when checked again at 22:11 UTC the same day. I do not know who removed it or why.
 [^hn]: Hacker News, [January](https://news.ycombinator.com/item?id=46686273), [May](https://news.ycombinator.com/item?id=48299638), and [August](https://news.ycombinator.com/item?id=49325061) 2026. Fetched 23 December 2026.
 [^maps]: [MeshCore map](https://map.meshcore.dev/) and [Meshtastic map by Liam Cottle](https://meshtastic.liamcottle.net/), counted from their public APIs. Fetched 23 December 2026.
 [^split]: MeshCore, [The split](https://blog.meshcore.io/2026/04/23/the-split), 23 April 2026. Read 23 December 2026.
