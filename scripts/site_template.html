@@ -22,6 +22,7 @@
     }
     * { box-sizing: border-box; }
     html { -webkit-text-size-adjust: 100%; }
+    :fullscreen { overflow-y: auto; background: var(--paper); }
     body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.7 var(--serif); }
     a { color: inherit; text-decoration-color: #a3a39d; text-decoration-thickness: 1px; text-underline-offset: 3px; }
     a:hover { text-decoration-color: currentColor; }
@@ -68,7 +69,11 @@
     .row button { flex: none; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; }
     .step { width: 40px; height: 40px; font: 22px/1 var(--sans); }
     #previous { margin-left: -14px; }
-    #next { margin-right: -14px; }
+    #next:has(+ [hidden]) { margin-right: -14px; }
+    #fullscreen { margin-right: -11px; }
+    #fullscreen svg { display: block; width: 18px; height: 18px; margin: auto; fill: none; stroke: currentColor; stroke-width: 1.5; }
+    #fullscreen .leave, #fullscreen[aria-pressed=true] .enter { display: none; }
+    #fullscreen[aria-pressed=true] .leave { display: inline; }
     .step:disabled { opacity: .3; cursor: default; }
     /* One stone per revision; the row scrolls when there are many. */
     .timeline { flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
@@ -91,6 +96,8 @@
       main { padding: 32px 20px 130px; }
       h1 { font-size: 1.8rem; }
       .controls { font-size: 13px; }
+      th, td { padding-right: 10px; }
+      td:first-child { min-width: 5em; }
       .controls-inner { padding: 2px 20px 4px; }
     }
     @media print { .controls { display: none; } }
@@ -105,6 +112,9 @@
         <button class="step" id="previous" type="button" aria-label="Previous revision">‹</button>
         <div class="timeline"><ol class="stones" id="stones"></ol></div>
         <button class="step" id="next" type="button" aria-label="Next revision">›</button>
+        <button class="step" id="fullscreen" type="button" aria-label="Full screen" title="Full screen" aria-pressed="false" hidden>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path class="enter" d="M3 7.5V3h4.5M12.5 3H17v4.5M17 12.5V17h-4.5M7.5 17H3v-4.5"/><path class="leave" d="M7.5 3v4.5H3M17 7.5h-4.5V3M12.5 17v-4.5H17M3 12.5h4.5V17"/></svg>
+        </button>
       </div>
       <div class="row details">
         <a id="commit" href="__REPO_URL__/commits/main/README.md" title="View this commit on GitHub"></a>
@@ -162,14 +172,87 @@
       if (index < 0 || index > last || index === current) return;
       current = index;
       render();
+      savePlace();
     }
 
     $("previous").addEventListener("click", () => go(current - 1));
     $("next").addEventListener("click", () => go(current + 1));
     changes.addEventListener("change", render);
-    changes.checked = false;
+
+    // iPhones have no full screen for web pages, so the button stays hidden there.
+    if (document.fullscreenEnabled) {
+      const button = $("fullscreen");
+      button.hidden = false;
+      button.addEventListener("click", () => {
+        const change = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+        change.catch(() => {});
+      });
+      document.addEventListener("fullscreenchange", () => {
+        const on = Boolean(document.fullscreenElement), label = on ? "Leave full screen" : "Full screen";
+        button.setAttribute("aria-pressed", String(on));
+        button.setAttribute("aria-label", label);
+        button.title = label;
+      });
+    }
+
+    // The reading place is kept in this browser only. It is stored as a block of
+    // text under a heading, so it survives other screen sizes and small edits.
+    const placeKey = "mesh-report.place";
+    let place = null, settled = false, timer;
+    try { place = JSON.parse(localStorage.getItem(placeKey)); } catch (_) {}
+
+    function savePlace() {
+      if (!settled) return;
+      const blocks = [...article.children];
+      const index = Math.max(0, blocks.findIndex(b => b.getBoundingClientRect().bottom > 0));
+      let start = index;
+      while (start > 0 && !blocks[start].id) start--;
+      const box = blocks[index].getBoundingClientRect();
+      place = {
+        revision: current === last ? "latest" : revisions[current].sha,
+        changes: changes.checked,
+        heading: blocks[start].id,
+        block: index - start,
+        within: scrollY > 0 && box.height ? -box.top / box.height : 0,
+        top: scrollY <= 0,
+      };
+      try { localStorage.setItem(placeKey, JSON.stringify(place)); } catch (_) {}
+    }
+
+    function restorePlace() {
+      if (settled || !place || place.top) return;
+      const heading = document.getElementById(place.heading);
+      const blocks = [...article.children];
+      const block = heading && blocks[Math.min(blocks.indexOf(heading) + place.block, blocks.length - 1)];
+      if (!block) return;
+      const box = block.getBoundingClientRect();
+      scrollTo({top: scrollY + box.top + box.height * place.within, behavior: "instant"});
+    }
+
+    history.scrollRestoration = "manual";
+    // A link to a section wins, except when the same page is only being reloaded.
+    const arrival = performance.getEntriesByType("navigation")[0]?.type;
+    const target = location.hash && !(place && ["reload", "back_forward"].includes(arrival))
+      ? decodeURIComponent(location.hash.slice(1)) : "";
+    if (place && !target) {
+      const index = revisions.findIndex(item => item.sha === place.revision);
+      if (index >= 0) current = index;
+    }
+    changes.checked = Boolean(place?.changes);
     render();
-    if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
+    const arrive = () => { if (target) { if (!settled) document.getElementById(target)?.scrollIntoView(); } else restorePlace(); };
+    arrive();
+    // Fonts and charts can still move the text, so settle once they are in,
+    // or as soon as the reader takes over.
+    const settle = () => { settled = true; };
+    for (const type of ["wheel", "touchstart", "pointerdown", "keydown"]) addEventListener(type, settle, {passive: true, once: true, capture: true});
+    const loaded = new Promise(done => document.readyState === "complete" ? done() : addEventListener("load", done, {once: true}));
+    Promise.all([loaded, document.fonts.ready]).then(() => { arrive(); settle(); });
+
+    addEventListener("scroll", () => { clearTimeout(timer); timer = setTimeout(savePlace, 200); }, {passive: true});
+    changes.addEventListener("change", savePlace);
+    addEventListener("pagehide", savePlace);
+    document.addEventListener("visibilitychange", () => { if (document.hidden) savePlace(); });
   </script>
 </body>
 </html>
