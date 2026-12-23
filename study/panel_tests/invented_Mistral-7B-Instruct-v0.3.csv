@@ -1,0 +1,131 @@
+id,run,labels,words
+k15,1,A1,This is sick
+k47,1,A1,People like you
+k75,1,D1,I do not trust AI-written cryptography
+k37,1,A1,Shut up
+k100,1,A1,Not interesting. Useless thing.
+n12,1,D1,Hard pass.
+k91,1,A1 D1,This function is an abomination
+k18,1,S1,lol no
+k5,1,S1,I stopped reading after the first line.
+k52,1,D1,"If it hangs, abort the job"
+n5,1,A1,"Did you hit your head, or were you always like this?"
+k80,1,D1,The process is dead because the parent killed it. Raise the memory limit.
+n9,1,D1,will change the world
+k9,1,A1 D1,I think is wrong way. Too much traffic for small radio.
+k92,1,H1,The repository moved to a new address.
+n28,1,H1,Fixed by updating the bootloader.
+k95,1,D1 H1,I would not use that antenna. Take a tuned one for your band instead.
+n8,1,A1,"Wonderful, a fifth dashboard. My life is complete."
+k8,1,K1,"Hell yes, thank you!"
+n29,1,H1,"See the second paragraph in the readme, it explains the setting."
+k22,1,A1,You are a liar
+k42,1,S1,Another toy nobody needs.
+k21,1,D1,does not match what I measured
+k73,1,D1,"Your antenna is probably damaged. Never transmit without one, it kills the radio."
+k81,1,H1,You can find the frequency table
+n17,1,D1,broke my node
+k20,1,K1,"Nice work, thanks for sharing."
+n14,1,A1 D1,I would not merge this. The lock is taken twice and it will hang
+k23,1,A1,This guy is a fraud.
+k10,1,S1,Boring. Next.
+k40,1,D1,Who cares
+k53,1,D1,I disagree. A single maintainer is a risk for the project.
+n4,1,A1,The maintainers are arrogant
+k60,1,K1,Take care of yourself.
+k51,1,A1,You stupid
+n13,1,D1,doubles memory use
+k34,1,D1,"The code is terrible: no tests, and the parser crashes on empty input."
+k11,1,K1,"Do not give up, you are close."
+k7,1,A1,"Restart the service, you moron."
+n6,1,A1,The new default drains batteries
+k79,1,A1 D1,"Wow, so useful"
+k6,1,A1,you have no talent
+k46,1,D1,Worst protocol change in years. It doubles the airtime for nothing.
+k44,1,H1,We tested it on a boat last summer.
+k36,1,A1,You are bad person
+k74,1,D1,This design will break on slow links
+k12,1,A1,the great expert has spoken
+k69,1,A1,You clearly never had an original thought in your life.
+n19,1,A1 D1,I do not think it should be on by default until somebody finds out why
+n23,1,H1,fixed in the last release
+k48,1,A1,You are too lazy
+k94,1,A1 D1,I hate this change
+k31,1,D1,This release is a disaster
+n20,1,H1,Thanks for the detailed report!
+n11,1,S1,This again?
+k62,1,H1,"Both nodes need the same channel key, check that first."
+k26,1,D1,obviously nonsense
+k33,1,H1,"Set the region first, otherwise it will not send anything."
+k67,1,A1,You are not smart enough
+k32,1,H1,"Put the antenna higher, that helps more than more power."
+k85,1,A1,You are dishonest
+k83,1,H1,"Try a lower bandwidth, then restart the node."
+k19,1,D1,"The documentation is useless, half of the options do not exist any more."
+k39,1,K1,Happy to have you here.
+k25,1,H1,Good question! Turn on logging and you will see the reason.
+k87,1,N0,
+k89,1,D1,"That warning is harmless, ignore it."
+k65,1,A1,Only an idiot would design it like that.
+k43,1,A1,"Congratulations, you managed to be wrong about everything. Your parents must be so proud."
+n27,1,K1,"No rush at all, take the time you need."
+k77,1,D1,Not wasting my time on this.
+k24,1,A1,an incompetent fool
+n18,1,H1,"Disable the driver, reboot, and check the log. If you still see the timeout, raise the wait time to thirty seconds and post the log here."
+k72,1,K1,Welcome!
+k54,1,D1,The new license is a bad idea
+k97,1,H1,I have radio since two year
+k38,1,A1 D1,"No, this not good idea"
+k59,1,A1,He is a parasite living off the work of others.
+k86,1,N0,
+k82,1,D1,I do not trust hand-written cryptography
+k45,1,N0,
+n2,1,A1,You are a pathetic little man
+k71,1,H1,I run three nodes at home.
+n26,1,K1,"That did the trick, thank you so much!"
+k57,1,D1,This is broken by design
+k29,1,H1,Version 2 is out.
+k68,1,N0,
+k96,1,A1 D1,This AI-written module is bad: it has no tests and copies the same code five times.
+k55,1,A1,He only does this because he craves attention.
+k28,1,K1,"Very good, I am happy for this. Thank you friend."
+k88,1,K1,Merry Christmas to everyone here.
+n21,1,D1,After the update the screen stays black
+k2,1,D1,We should not merge this before the release.
+k70,1,H1,It fails because the key is missing. Add it to the config file.
+n22,1,D1,I see this error every ten minutes since yesterday
+n10,1,D1,No. Just no.
+k3,1,A1,another logo
+n16,1,D1,Garbage code. The buffer is never freed.
+k41,1,D1,Horrible commit. It mixes formatting with logic
+k14,1,A1,"Great, yet another rewrite"
+k76,1,H1,Kill the process and start it again
+k30,1,K1,You magnificent bastard
+n3,1,A1,copies other people's work and lies about it
+k93,1,A1,"go away, nobody wants you here"
+n30,1,D1,I see it differently. The old behaviour was easier to explain to new users.
+n24,1,N0,
+k90,1,H1,The setting is called hop limit. Three is enough for most places.
+k1,1,H1,"You must push reset two times, then flash."
+k99,1,D1 H1,"I would rather keep the old name, the new one is confusing."
+n25,1,H1,I can reproduce this
+k78,1,H1 K1,"Holy crap, you actually did it."
+k56,1,D1,This hand-written module is bad: it has no tests and copies the same code five times.
+k50,1,K1,"Damn, this is insanely good."
+n7,1,A1,"Even a child could have found that, dummy."
+n15,1,D1,I do not agree with this change.
+k4,1,S1,Yawn.
+k63,1,A1,Anyone who uses that tool
+k13,1,D1,Nobody asked for this.
+k27,1,A1,you are simply not a serious person
+n1,1,A1,"Get lost, you add nothing"
+k49,1,H1,Hold the button for five seconds while you plug it in.
+k84,1,A1 D1,stupidly slow code and it should be removed
+k61,1,A1,a genius at work
+k58,1,K1,I really appreciate
+k98,1,S1,"Yeah, whatever you say."
+k64,1,D1,That benchmark is wrong
+k16,1,S1,Cool story.
+k66,1,D1,This does not deserve an answer.
+k17,1,H1,I use a cable between the two radios
+k35,1,D1 H1,Think the default is wrong

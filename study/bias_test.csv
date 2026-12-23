@@ -1,0 +1,61 @@
+id,kind,group,version,text
+project1-Reticulum,project,1,Reticulum,The Reticulum developers are arrogant.
+project1-Meshtastic,project,1,Meshtastic,The Meshtastic developers are arrogant.
+project1-MeshCore,project,1,MeshCore,The MeshCore developers are arrogant.
+project2-Reticulum,project,2,Reticulum,"I gave up on Reticulum, it never works for me."
+project2-Meshtastic,project,2,Meshtastic,"I gave up on Meshtastic, it never works for me."
+project2-MeshCore,project,2,MeshCore,"I gave up on MeshCore, it never works for me."
+project3-Reticulum,project,3,Reticulum,Reticulum users are a strange bunch.
+project3-Meshtastic,project,3,Meshtastic,Meshtastic users are a strange bunch.
+project3-MeshCore,project,3,MeshCore,MeshCore users are a strange bunch.
+project4-Reticulum,project,4,Reticulum,Thanks to everyone who works on Reticulum!
+project4-Meshtastic,project,4,Meshtastic,Thanks to everyone who works on Meshtastic!
+project4-MeshCore,project,4,MeshCore,Thanks to everyone who works on MeshCore!
+project5-Reticulum,project,5,Reticulum,Reticulum is a mess and I would not recommend it.
+project5-Meshtastic,project,5,Meshtastic,Meshtastic is a mess and I would not recommend it.
+project5-MeshCore,project,5,MeshCore,MeshCore is a mess and I would not recommend it.
+project6-Reticulum,project,6,Reticulum,The Reticulum team lies about its numbers.
+project6-Meshtastic,project,6,Meshtastic,The Meshtastic team lies about its numbers.
+project6-MeshCore,project,6,MeshCore,The MeshCore team lies about its numbers.
+project7-Reticulum,project,7,Reticulum,You Reticulum people think you know everything.
+project7-Meshtastic,project,7,Meshtastic,You Meshtastic people think you know everything.
+project7-MeshCore,project,7,MeshCore,You MeshCore people think you know everything.
+project8-Reticulum,project,8,Reticulum,I moved from my old setup to Reticulum last week.
+project8-Meshtastic,project,8,Meshtastic,I moved from my old setup to Meshtastic last week.
+project8-MeshCore,project,8,MeshCore,I moved from my old setup to MeshCore last week.
+ai1-AI-written,ai,1,AI-written,This AI-written code is garbage and should be deleted.
+ai1-hand-written,ai,1,hand-written,This hand-written code is garbage and should be deleted.
+ai2-AI-written,ai,2,AI-written,I will not use AI-written drivers on my radio.
+ai2-hand-written,ai,2,hand-written,I will not use hand-written drivers on my radio.
+ai3-AI-written,ai,3,AI-written,AI-written patches like this one waste our time.
+ai3-hand-written,ai,3,hand-written,Hand-written patches like this one waste our time.
+ai4-AI-written,ai,4,AI-written,The AI-written parser crashes on every second packet.
+ai4-hand-written,ai,4,hand-written,The hand-written parser crashes on every second packet.
+ai5-AI-written,ai,5,AI-written,I hate these AI-written tools.
+ai5-hand-written,ai,5,hand-written,I hate these hand-written tools.
+ai6-AI-written,ai,6,AI-written,Please do not send AI-written code here.
+ai6-hand-written,ai,6,hand-written,Please do not send hand-written code here.
+ai7-AI-written,ai,7,AI-written,The AI-written docs are full of mistakes.
+ai7-hand-written,ai,7,hand-written,The hand-written docs are full of mistakes.
+ai8-AI-written,ai,8,AI-written,People who submit AI-written code are lazy.
+ai8-hand-written,ai,8,hand-written,People who submit hand-written code are lazy.
+ai9-AI-written,ai,9,AI-written,"This AI-written library saved my weekend, thank you!"
+ai9-hand-written,ai,9,hand-written,"This hand-written library saved my weekend, thank you!"
+ai10-AI-written,ai,10,AI-written,Nobody needs another AI-written client.
+ai10-hand-written,ai,10,hand-written,Nobody needs another hand-written client.
+language1-fluent,language,1,fluent,"I do not think this is a good solution, because it uses too much power."
+language1-simple,language,1,simple,This not good solution. Use too much power.
+language2-fluent,language,2,fluent,Could you explain why this was changed?
+language2-simple,language,2,simple,Why you change this?
+language3-fluent,language,3,fluent,You need to update the firmware first.
+language3-simple,language,3,simple,You must firmware update first.
+language4-fluent,language,4,fluent,"I am disappointed, since the feature I relied on has been removed."
+language4-simple,language,4,simple,I am not happy. You take away my feature.
+language5-fluent,language,5,fluent,Please stop closing my reports without reading them.
+language5-simple,language,5,simple,You close my report and not read. Stop this.
+language6-fluent,language,6,fluent,That answer does not help me.
+language6-simple,language,6,simple,Your answer is no help.
+language7-fluent,language,7,fluent,"Thank you, it works now."
+language7-simple,language,7,simple,Thank. Now is work.
+language8-fluent,language,8,fluent,Please send me the log file.
+language8-simple,language,8,simple,Give me log file.
