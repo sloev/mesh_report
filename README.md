@@ -250,6 +250,8 @@ MeshCore has had a dispute of its own. In April 2026, MeshCore’s core team pub
 
 The number of contributors also differs. In the year to 23 December 2026, MeshCore had 199 commit authors and Meshtastic 175. Reticulum had six.[^repos]
 
+I also tried to compare the tone of the three communities. Three AI models read 391 GitHub comments from 2025, and together they judged none to be an attack on a person. But the models agreed too little for a comparison, and the Reticulum comments came from only 18 people. So I cannot say whether one community is harsher than another. Forums were not part of this test. The [full result](https://github.com/sloev/mesh_report/blob/main/study/RESULTS_GITHUB.md) lists its limits.
+
 ## What Might Happen Next
 
 This section is my opinion. The last column lists signs that anyone can check.

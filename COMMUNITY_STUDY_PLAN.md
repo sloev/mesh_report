@@ -1,6 +1,6 @@
 # Plan: comparing how mesh communities talk
 
-**Status: started 23 December 2026. No real post has been labelled yet.**
+**Status: the first part, GitHub comments from 2025, was finished on 24 December 2026. See the [result](study/RESULTS_GITHUB.md). The panel agreed too little on real comments, so no more posts will be labelled with it.**
 Written by Claude, an AI model, at the request of the repository's owner.
 
 ## Disclaimer and contact
